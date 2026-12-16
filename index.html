@@ -85,15 +85,29 @@
         <ul class="projects">
           <li class="project" style="--tab:#7A5538">
             <h3>Soil telemetry node</h3>
-            <p class="status"><span class="dot" aria-hidden="true"></span>In progress, running in simulation for now.</p>
-            <p>An ESP32 node that reads soil moisture and air temperature, sends the data over MQTT, and answers plain-language questions about the history through a vector database. Built for agritech.</p>
-            <p class="stack">ESP32, MQTT, vector database, Wokwi</p>
-            <p class="repo">Repository coming soon.</p>
+            <p class="status"><span class="dot" aria-hidden="true"></span>In development, simulated only.</p>
+            <p>An ESP32 node that reads soil moisture, air temperature and air humidity, and publishes them as JSON over MQTT. The demo runs in the Wokwi simulator with a public broker. A mode for AWS IoT Core is written but not tested yet.</p>
+            <p class="stack">ESP32, Arduino C++, MQTT, Wokwi</p>
+            <p class="repo"><a href="https://github.com/FilosofoCaucano/soil-telemetry-node">soil-telemetry-node on GitHub</a>, <a href="https://wokwi.com/projects/483531170753228801">Run the simulation in Wokwi</a></p>
+          </li>
+
+          <li class="project" style="--tab:#446E2E">
+            <h3>Andean instrument recognition</h3>
+            <p>My undergraduate thesis (Universidad del Valle, 2025): machine learning that identifies 12 instruments used in Andean music from an audio recording, with a Django API and a React web app.</p>
+            <p class="stack">Python, TensorFlow, Django, React</p>
+            <p class="repo"><a href="https://github.com/FilosofoCaucano/music-machine-learning-backend">music-machine-learning-backend on GitHub</a>, <a href="https://hdl.handle.net/10893/38602">published thesis</a></p>
+          </li>
+
+          <li class="project" style="--tab:#AD7B4E">
+            <h3>TallerTech</h3>
+            <p>A management system for auto repair shops: customers, vehicles, appointments, inspections and invoicing. University project built together with Ricardo.</p>
+            <p class="stack">FastAPI, React, PostgreSQL, Docker</p>
+            <p class="repo"><a href="https://github.com/FilosofoCaucano/TallerTech">TallerTech on GitHub</a></p>
           </li>
 
           <li class="project" style="--tab:#866226">
             <h3>Cenit</h3>
-            <p>Finds the two dates each year when the sun crosses the zenith over any Colombian municipality. It comes as a desktop app and an Android app.</p>
+            <p>Finds the two dates each year when the sun crosses the zenith over any Colombian municipality. The desktop app is available for Windows and Linux. The Android app has no release yet.</p>
             <p class="stack">Python, Android</p>
             <p class="repo"><a href="https://github.com/FilosofoCaucano/cenit">cenit on GitHub</a></p>
           </li>
