@@ -7,4 +7,5 @@ frontend:
     baseDirectory: /
     files:
       - 'index.html'
+      - 'es.html'
       - 'assets/**/*'

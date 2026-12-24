@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal portfolio of Willian David Correa. Plain HTML and CSS, no build step and no external requests.
+Personal portfolio of Willian David Correa, in English and Spanish: **[open the site](https://main.dvp96gnnlun1.amplifyapp.com)**. Plain HTML and CSS, no build step and no external requests.
 
 ## Run it locally
 
@@ -8,15 +8,14 @@ Open `index.html` in a browser.
 
 ## Edit
 
-- Text and projects: `index.html`
+- Text and projects: `index.html` (English) and `es.html` (Spanish). Change both.
+- Project images: `assets/img/`, WebP, 880 px wide. Screenshots of business apps use fictional data.
 - Colors and layout: `assets/style.css` (the Valle Perenne palette is defined at the top, for day and night)
 - Theme toggle: `assets/script.js`
 
-Before publishing, replace the two placeholders in `index.html`: `__LINKEDIN_URL__` and `__EMAIL__`.
-
 ## Deploy
 
-The site deploys on AWS Amplify Hosting from the `main` branch. `amplify.yml` publishes `index.html` and `assets/`.
+The site deploys on AWS Amplify Hosting from the `main` branch. `amplify.yml` publishes `index.html`, `es.html` and `assets/`.
 
 ## Fonts
 

@@ -16,6 +16,8 @@
   <meta property="og:image" content="https://main.dvp96gnnlun1.amplifyapp.com/assets/avatar.png">
   <meta property="og:image:alt" content="Illustrated portrait of Willian: a figure in a wide-brimmed hat with braids and a striped poncho.">
   <meta name="twitter:card" content="summary">
+  <link rel="alternate" hreflang="en" href="https://main.dvp96gnnlun1.amplifyapp.com/">
+  <link rel="alternate" hreflang="es" href="https://main.dvp96gnnlun1.amplifyapp.com/es.html">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="assets/style.css">
   <script>
@@ -34,6 +36,7 @@
           <li><a href="#projects">Projects</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#contact">Contact</a></li>
+          <li><a href="es.html" lang="es" hreflang="es">Español</a></li>
         </ul>
       </nav>
       <button class="toggle" id="theme-toggle" type="button">
@@ -80,11 +83,18 @@
     <div class="wrap">
       <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">Projects</h2>
-        <p class="lead-in">A soil sensor I'm building now, and a few finished projects.</p>
+        <p class="lead-in">A soil sensor and a truck game I'm building now, and a few finished projects.</p>
 
         <ul class="projects">
           <li class="project" style="--tab:#7A5538">
             <h3>Soil telemetry node</h3>
+            <figure><pre tabindex="0" role="region" aria-label="Sample JSON reading"><code>{
+  "soil_raw": 2048,
+  "soil_moisture_pct": 52.9,
+  "air_temperature_c": 24.0,
+  "air_humidity_pct": 65.0,
+  "uptime_s": 31
+}</code></pre><figcaption>One reading, as the node publishes it.</figcaption></figure>
             <p class="status"><span class="dot" aria-hidden="true"></span>In development, simulated only.</p>
             <p>An ESP32 node that reads soil moisture, air temperature and air humidity, and publishes them as JSON over MQTT. The demo runs in the Wokwi simulator with a public broker. A mode for AWS IoT Core is written but not tested yet.</p>
             <p class="stack">ESP32, Arduino C++, MQTT, Wokwi</p>
@@ -93,13 +103,24 @@
 
           <li class="project" style="--tab:#446E2E">
             <h3>Andean instrument recognition</h3>
-            <p>My undergraduate thesis (Universidad del Valle, 2025): machine learning that identifies 12 instruments used in Andean music from an audio recording, with a Django API and a React web app.</p>
+            <figure><img src="assets/img/andean-instruments.webp" width="880" height="550" loading="lazy" alt="The web app, with the project description and the menu to pick a model."></figure>
+            <p>My undergraduate thesis (Universidad del Valle, 2025): machine learning that identifies 12 instruments used in Andean music from an audio recording, with a Django API and a React web app. The best model, a neural network, reached 97% accuracy on 1,380 test clips.</p>
             <p class="stack">Python, TensorFlow, Django, React</p>
             <p class="repo"><a href="https://github.com/FilosofoCaucano/music-machine-learning-backend">music-machine-learning-backend on GitHub</a>, <a href="https://hdl.handle.net/10893/38602">published thesis</a></p>
           </li>
 
+          <li class="project" style="--tab:#A7762B">
+            <h3>Carga Brava</h3>
+            <figure><img src="assets/img/carga-brava.webp" width="880" height="495" loading="lazy" alt="A loaded truck climbing a steep mountain road between coffee plants, with the game controls on screen."></figure>
+            <p class="status"><span class="dot" aria-hidden="true"></span>First playable version.</p>
+            <p>A cargo-truck simulator set between the valley and the mountains of Valle del Cauca. It has an open map, three trucks with their own physics, and a world built in code. You can play it in English, Spanish or Portuguese.</p>
+            <p class="stack">Godot 4, GDScript, GitHub Actions</p>
+            <p class="repo"><a href="https://filosofocaucano.github.io/carga-brava/">Play in the browser</a>, <a href="https://github.com/FilosofoCaucano/carga-brava/releases">Download for Android</a>, <a href="https://github.com/FilosofoCaucano/carga-brava">carga-brava on GitHub</a></p>
+          </li>
+
           <li class="project" style="--tab:#AD7B4E">
             <h3>TallerTech</h3>
+            <figure><img src="assets/img/tallertech.webp" width="880" height="550" loading="lazy" alt="Customer list with search and buttons to view, edit and delete. The data is fictional."></figure>
             <p>A management system for auto repair shops: customers, vehicles, appointments, inspections and invoicing. University project built together with Ricardo.</p>
             <p class="stack">FastAPI, React, PostgreSQL, Docker</p>
             <p class="repo"><a href="https://github.com/FilosofoCaucano/TallerTech">TallerTech on GitHub</a></p>
@@ -107,6 +128,7 @@
 
           <li class="project" style="--tab:#866226">
             <h3>Cenit</h3>
+            <figure><img src="assets/img/cenit.webp" width="880" height="550" loading="lazy" alt="Desktop app showing a countdown to the next zenith passage in Bogotá."></figure>
             <p>Finds the two dates each year when the sun crosses the zenith over any Colombian municipality. The desktop app is available for Windows and Linux. The Android app has no release yet.</p>
             <p class="stack">Python, Android</p>
             <p class="repo"><a href="https://github.com/FilosofoCaucano/cenit">cenit on GitHub</a></p>
@@ -114,20 +136,27 @@
 
           <li class="project" style="--tab:#A0452E">
             <h3>Camiones del sur</h3>
-            <p>A road-transport simulator. The game logic is pure and testable, so it runs without opening a window.</p>
+            <figure><img src="assets/img/camiones-del-sur.webp" width="880" height="495" loading="lazy" alt="A white truck leaving Bogotá with a delivery for Barranquilla, seen from behind."></figure>
+            <p>A road-transport simulator: take a job, load up and deliver on time. The game logic is pure and testable, so it runs without opening a window.</p>
             <p class="stack">Python, ursina</p>
             <p class="repo"><a href="https://github.com/FilosofoCaucano/camiones-del-sur">camiones-del-sur on GitHub</a></p>
           </li>
 
           <li class="project" style="--tab:#7A5568">
             <h3>Rackituq</h3>
-            <p>A programming language of my own, built in Racket: grammar, interpreter and evaluator.</p>
+            <figure><pre tabindex="0" role="region" aria-label="Two sample programs and their output"><code>"Hola Mundo".mostrar
+→ Hola Mundo
+
+1,2,3,4,5,6.solo:par.cada:por:10.suma
+→ 120</code></pre><figcaption>Second program: keep the even numbers, multiply each by 10, add them up.</figcaption></figure>
+            <p>A programming language of my own, built in Racket: grammar, interpreter and evaluator. It works like Greenlandic, where suffixes pile onto a root, so a whole program can be a single word.</p>
             <p class="stack">Racket</p>
             <p class="repo"><a href="https://github.com/FilosofoCaucano/rackituq">rackituq on GitHub</a></p>
           </li>
 
           <li class="project" style="--tab:#4A6C88">
             <h3>Fruta tienda</h3>
+            <figure><img src="assets/img/fruta-tienda.webp" width="880" height="550" loading="lazy" alt="Fruit shop page with a form and a list of fruits, some with a discount. The data is fictional."></figure>
             <p>A fruit shop with a Spring Boot backend and an Angular frontend.</p>
             <p class="stack">Spring Boot, Angular, TypeScript, MySQL</p>
             <p class="repo"><a href="https://github.com/FilosofoCaucano/fruta-tienda">fruta-tienda on GitHub</a></p>

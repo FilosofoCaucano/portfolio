@@ -1,4 +1,4 @@
-﻿/* Valle Perenne palette. Day tokens first, night tokens below. */
+/* Valle Perenne palette. Day tokens first, night tokens below. */
 
 @font-face {
   font-family: "Young Serif";
@@ -35,6 +35,7 @@
   --soil-ink: #FDF6E3;
   --soil-soft: #E0DCC7;
   --rule: rgba(253, 246, 227, 0.25);
+  --code-bg: rgba(0, 0, 0, 0.24);
   --btn-bg: #446E2E;
   --btn-ink: #FDF6E3;
   --display: "Young Serif", Georgia, "Times New Roman", serif;
@@ -279,10 +280,28 @@ body {
   background: var(--ring);
 }
 
+.project figure { margin: 0.4rem 0 0.6rem; min-width: 0; max-width: 40rem; }
+.project img, .project pre {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.4rem;
+  outline: 1px solid var(--rule);
+}
+.project pre {
+  margin: 0;
+  padding: 1.25rem 1.4rem;
+  overflow-x: auto;
+  background: var(--code-bg);
+  font: 400 0.95rem/1.6 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+}
+.project pre:focus-visible { outline: 3px solid currentColor; }
+.project figcaption { margin-top: 0.6rem; color: var(--soil-soft); font-size: 0.95rem; }
+
 @media (min-width: 56rem) {
-  .project { grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); }
-  .project > h3 { grid-column: 1; grid-row: 1 / span 4; }
-  .project > :not(h3) { grid-column: 2; }
+  .project { grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); align-content: start; }
+  .project > * { grid-column: 1; }
+  .project > figure { grid-column: 2; grid-row: 1 / span 6; margin: 0; }
 }
 
 .about { display: grid; gap: 2rem 5rem; }
@@ -316,6 +335,7 @@ body {
   .sun { order: -1; width: 140px; justify-self: start; }
   .bar nav { margin-left: 0; width: 100%; order: 3; }
   .bar nav ul { gap: 1.25rem; }
+  .project pre { padding: 1rem; font-size: 0.8rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
