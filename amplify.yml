@@ -8,7 +8,9 @@ frontend:
     files:
       - 'index.html'
       - 'es.html'
+      - 'pt.html'
       - 'sitemap.xml'
       - 'projects/**/*'
       - 'proyectos/**/*'
+      - 'projetos/**/*'
       - 'assets/**/*'

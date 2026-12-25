@@ -43,6 +43,7 @@ p { text-wrap: pretty; }
 .logo { width: 46px; height: 35px; }
 .bar nav { display: flex; align-items: center; gap: clamp(.9rem, 2vw, 1.8rem); font-size: 1.02rem; }
 .bar nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.langs { display: inline-flex; gap: .15rem; } .langs a { justify-content: center; min-width: 32px; } .langs [aria-current] { font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .4em; }
 .toggle { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: 0 .9rem; font: inherit; color: inherit; background: none; border: 2px solid currentColor; cursor: pointer; }
 .toggle svg { width: 20px; height: 20px; fill: currentColor; }
 .i-sun, .to-light { display: none; }

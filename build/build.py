@@ -7,9 +7,10 @@ from pathlib import Path
 from content import GH, HOME, LINKEDIN, MORE, PROJECTS, SITE, UI
 
 ROOT = Path(__file__).resolve().parent.parent
-LANGS = ("en", "es")
-FOLDER = ("projects", "proyectos")
-HOMEPAGE = ("index.html", "es.html")
+LANGS = ("en", "es", "pt-BR")
+LANG_NAMES = ("English", "Español", "Português")
+FOLDER = ("projects", "proyectos", "projetos")
+HOMEPAGE = ("index.html", "es.html", "pt.html")
 LOGO = ('<svg class="logo" viewBox="0 0 64 48" aria-hidden="true"><path fill="#E2B23C" d="M2 34 13 27h38l11 7-11 8H13z"/><path fill="#B5871F" d="M2 34h60l-11 8H13z"/>'
         '<path fill="#F0C75A" d="M18 32 23 7l9-3v31z"/><path fill="#C9982B" d="M32 4l9 3 5 25-14 3z"/><path fill="#D63F2C" d="M18.8 28 20 22l12 2.500v7z"/><path fill="#A82C1E" d="M32 24.500 44 22l1.200 6L32 31.500z"/>'
         '<path fill="#2A5BD7" d="m18 32 .8-4L32 31.500V35z"/><path fill="#173A96" d="M32 31.500 45.200 28l.8 4-14 3z"/></svg>')
@@ -47,8 +48,8 @@ def head(lang, title, desc, project=None, image="assets/og.jpg", image_alt=""):
   <meta property="og:image:alt" content="{e(image_alt)}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="{full(lang)}">
-  <link rel="alternate" hreflang="en" href="{full(0)}">
-  <link rel="alternate" hreflang="es" href="{full(1)}">
+{chr(10).join(f'  <link rel="alternate" hreflang="{code}" href="{full(i)}">' for i, code in enumerate(LANGS))}
+  <link rel="alternate" hreflang="x-default" href="{full(0)}">
   <link rel="icon" type="image/svg+xml" href="{up}assets/favicon.svg">
   <link rel="icon" type="image/png" href="{up}assets/favicon.png">
   <link rel="preload" as="font" type="font/woff2" href="{up}assets/fonts/rubik-800.woff2" crossorigin>
@@ -63,8 +64,8 @@ def head(lang, title, desc, project=None, image="assets/og.jpg", image_alt=""):
 
 def bar(lang, project=None):
     home = f"../{HOMEPAGE[lang]}" if project else ""
-    other = 1 - lang
-    there = f"../{url(other, project)}" if project else HOMEPAGE[other]
+    there = lambda i: f"../{url(i, project)}" if project else HOMEPAGE[i]
+    langs = "".join(f'<a href="{there(i)}" lang="{code}" hreflang="{code}" title="{LANG_NAMES[i]}" aria-label="{LANG_NAMES[i]}"{" aria-current=true" if i == lang else ""}>{code[:2].upper()}</a>' for i, code in enumerate(LANGS))
     t = lambda k: e(UI[k][lang])
     return f"""  <header class="bar">
     <a class="brand" href="{home or '#top'}">{LOGO}<span>FilosofoCaucano</span></a>
@@ -72,7 +73,7 @@ def bar(lang, project=None):
       <a class="wide" href="{home}#projects">{t('projects')}</a>
       <a class="wide" href="{home}#about">{t('about')}</a>
       <a class="wide" href="{home}#contact">{t('contact')}</a>
-      <a href="{there}" lang="{LANGS[other]}" hreflang="{LANGS[other]}">{t('lang_name')}</a>
+      <span class="langs">{langs}</span>
       <button class="toggle" id="theme-toggle" type="button" title="{t('theme')}">{MOON}{SUN}<span class="to-dark">{t('to_dark')}</span><span class="to-light">{t('to_light')}</span></button>
     </nav>
   </header>
@@ -113,7 +114,7 @@ def home(lang):
     <div class="wrap intro">
       <h1>Willian David Correa</h1>
       <p class="lede">{p(HOME['lede'])}</p>
-      <p class="actions">{link(GH, 'GitHub', 'btn sun')}{link(LINKEDIN, 'LinkedIn', 'btn sky')}{link('assets/cv-en.pdf' if lang == 0 else 'assets/cv-es.pdf', HOME['cv'][lang], 'btn sky')}</p>
+      <p class="actions">{link(GH, 'GitHub', 'btn sun')}{link(LINKEDIN, 'LinkedIn', 'btn sky')}{link(f'assets/cv-{LANGS[lang][:2]}.pdf', HOME['cv'][lang], 'btn sky')}</p>
     </div>
   </div>
 
@@ -178,7 +179,7 @@ def block(b, lang):
         num = lambda n: n if lang == 0 else n.replace(",", ".")
         return '<dl class="figures">' + "".join(f"<div><dt>{p(t)}</dt><dd>{num(n)}</dd></div>" for n, t in b[1]) + "</dl>"
     if kind == "bars":
-        pct = "%" if lang == 0 else " %"
+        pct = " %" if lang == 1 else "%"
         return '<figure class="bars"><dl>' + "".join(f'<div{" class=best" if i == 0 else " class=small" if v < 15 else ""}><dt>{p(t)}</dt><dd style="--v:{v}%">{"<i></i>" if v < 15 else ""}<span>{v}{pct}</span></dd></div>' for i, (t, v) in enumerate(b[1])) + f"</dl><figcaption>{p(b[2])}</figcaption></figure>"
     if kind == "steps":
         return '<figure class="steps"><ol>' + "".join(f"<li><code>{e(c)}</code><span>{e(r)}</span></li>" for c, r in b[1]) + f"</ol><figcaption>{p(b[2])}</figcaption></figure>"
@@ -244,7 +245,7 @@ SIZES = json.loads((ROOT / "build/image-heights.json").read_text())
 
 def pages():
     out = {}
-    for lang in (0, 1):
+    for lang in range(len(LANGS)):
         out[HOMEPAGE[lang]] = home(lang)
         for i, x in enumerate(PROJECTS):
             out[url(lang, x)] = story(lang, i)
