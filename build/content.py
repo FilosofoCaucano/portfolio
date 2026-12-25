@@ -53,7 +53,7 @@ HOME = {
         (("Certificates", "Certificados"), ("AWS Cloud Technical Essentials, IBM Vector Database Fundamentals, Meta Backend Developer, LoRaWAN, HCIA-IoT, AutoCAD 3D, UAS (drone) piloting", "AWS Cloud Technical Essentials, IBM Vector Database Fundamentals, Meta Backend Developer, LoRaWAN, HCIA-IoT, AutoCAD 3D, pilotaje de drones (UAS)")),
         (("Works with", "Trabajo con"), ("Python, FastAPI, React, PostgreSQL, AWS, Docker, MQTT", "Python, FastAPI, React, PostgreSQL, AWS, Docker, MQTT")),
     ],
-    "avatar_alt": ("Illustrated portrait of Willian: a figure in a wide-brimmed hat with braids and a striped poncho.", "Retrato ilustrado de Willian: una figura con sombrero ancho, trenzas y ruana de rayas."),
+    "avatar_alt": ("Low-poly portrait of Willian: a figure in a straw hat, with braids and a blue ruana, in front of green mountains and the sun.", "Retrato facetado de Willian: una figura con sombrero de paja, trenzas y ruana azul, delante de montañas verdes y el sol."),
     "contact_p": ("The quickest way to reach me is LinkedIn or email. I answer in English or Spanish.", "Lo más rápido es escribirme por LinkedIn o por correo. Respondo en español o en inglés."),
     "email": ("Email me", "Escríbeme"),
     "home_alt": ("Two low-poly houses, wax palms and a river beside a giant straw hat.", "Dos casas facetadas, palmas de cera y un río junto a un sombrero gigante."),

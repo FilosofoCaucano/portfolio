@@ -2,7 +2,7 @@
 
     pip install playwright && playwright install chromium
     python build/draw.py            all of them
-    python build/draw.py models     only one group: models, map, valley, covers or banner
+    python build/draw.py models     only one group: models, map, valley, covers, banner or portrait
 """
 import base64
 import functools
@@ -17,7 +17,7 @@ from content import MORE, PROJECTS
 
 ROOT = Path(__file__).resolve().parent.parent
 A = ROOT / "assets"
-want = set(sys.argv[1:]) or {"models", "map", "valley", "covers", "banner"}
+want = set(sys.argv[1:]) or {"models", "map", "valley", "covers", "banner", "portrait"}
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -63,6 +63,9 @@ with sync_playwright() as p:
             t = "night" if night else "day"
             save(A / f"img/valley-{t}.webp", page.evaluate("n => valley(1920, 1080, n, 'image/webp', .84)", night))
             save(A / f"img/valley-tall-{t}.webp", page.evaluate("n => valley(860, 1720, n, 'image/webp', .82)", night))
+    if "portrait" in want:
+        save(A / "avatar.webp", page.evaluate("portrait(720, 'image/webp', .9)"))
+        save(A / "avatar.png", page.evaluate("portrait(1000, 'image/png')"))
     if "covers" in want:
         card = browser.new_page(viewport={"width": 1280, "height": 640})
         for pid, name, line, stack, bg, ink in COVERS:
