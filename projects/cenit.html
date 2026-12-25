@@ -46,7 +46,7 @@
         <p class="back"><a href="../index.html#projects">All projects</a></p>
         <h1>Cenit</h1>
         <p class="lede">Finds the two days a year when the sun passes exactly overhead in your town.</p>
-        <p class="actions"><a class="btn sun" href="https://github.com/FilosofoCaucano/cenit/releases/latest">Download for Windows or Linux</a><a class="btn sky" href="https://github.com/FilosofoCaucano/cenit">Code on GitHub</a></p>
+        <p class="actions"><a class="btn sun" href="https://filosofocaucano.github.io/cenit/">Find your day</a><a class="btn sky" href="https://github.com/FilosofoCaucano/cenit/releases/latest">Download the app</a><a class="btn sky" href="https://github.com/FilosofoCaucano/cenit">Code on GitHub</a></p>
       </div>
       <div class="turn" data-model="cenit">
         <img src="../assets/dioramas/cenit.webp" srcset="../assets/dioramas/cenit-480.webp 480w, ../assets/dioramas/cenit.webp 960w" sizes="(max-width: 860px) 86vw, 560px" width="960" height="960" alt="Model: a stone pillar in a round plaza with the sun directly above, so the pillar casts no shadow." fetchpriority=high>
@@ -55,13 +55,16 @@
     </div>
   </div>
   <main id="story" class="wrap story">
-    <dl class="facts"><dt>Status</dt><dd>Windows and Linux; Android on the way</dd><dt>Year</dt><dd>2026</dd><dt>Made with</dt><dd>Python, CustomTkinter, Matplotlib, JavaScript, Capacitor</dd></dl>
+    <dl class="facts"><dt>Status</dt><dd>Web page, Android, Windows and Linux</dd><dt>Year</dt><dd>2026</dd><dt>Made with</dt><dd>JavaScript, SVG, Python, CustomTkinter, Capacitor</dd></dl>
     <article>
       <h2>A day without shadows</h2>
       <p>On two days of the year, at solar noon, a vertical pole in Colombia has no shadow. It happens only between the tropics, and all of Colombia is there. The dates change with the latitude, so every town has its own.</p>
-      <figure class="shot"><img src="../assets/img/cenit.webp" width="880" height="550" loading="lazy" alt="Desktop app showing a countdown to the next zenith passage in Bogotá."><figcaption>Pick a department and a town, and it counts down to the next date.</figcaption></figure>
-      <h2>Two programs that must agree</h2>
-      <p>The same astronomy is written twice: in Python for the desktop and in JavaScript for Android. The two copies once drifted apart and showed different days for the same town.</p>
+      <figure class="shot"><img src="../assets/img/cenit.webp" width="880" height="495" loading="lazy" alt="A person with a hat and a ruana stands in the middle of a colonial plaza, right under the sun, with no shadow."><figcaption>Pick a town and move the sun from six in the morning to six in the evening.</figcaption></figure>
+      <h2>The plaza is a sundial</h2>
+      <p>The person is 1.70 m tall and stands on a compass. For each minute of the day the page works out where the sun is and projects the shadow on the ground, so its length and its direction are the real ones for that town. The rings on the paving are metres.</p>
+      <p>Everything runs on your device, also without a signal. The Android app reminds you the night before and on the day, and the page saves both dates to your calendar.</p>
+      <h2>Two engines that must agree</h2>
+      <p>The same astronomy is written twice: in Python for the desktop, and in JavaScript for the page and for Android. The two copies once drifted apart and showed different days for the same town.</p>
       <p>Now the tests run both on the same input, the 280 towns and, apart from that, the whole tropical belt over 25 years, and they have to give the same instant and the same day.</p>
       <dl class="figures"><div><dt>towns</dt><dd>280</dd></div><div><dt>engines, one answer</dt><dd>2</dd></div><div><dt>years checked</dt><dd>25</dd></div></dl>
     </article>

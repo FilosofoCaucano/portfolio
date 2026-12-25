@@ -46,7 +46,7 @@
         <p class="back"><a href="../index.html#projects">All projects</a></p>
         <h1>Andean instrument recognition</h1>
         <p class="lede">Give it a recording and it tells you which of 12 instruments of Andean music is playing.</p>
-        <p class="actions"><a class="btn sun" href="https://hdl.handle.net/10893/38602">Published thesis</a><a class="btn sky" href="https://github.com/FilosofoCaucano/music-machine-learning-backend">Models and API on GitHub</a><a class="btn sky" href="https://github.com/FilosofoCaucano/music-machine-learning-frontend">Web app on GitHub</a></p>
+        <p class="actions"><a class="btn sun" href="https://filosofocaucano.github.io/music-machine-learning-frontend/">Try it in your browser</a><a class="btn sky" href="https://hdl.handle.net/10893/38602">Published thesis</a><a class="btn sky" href="https://github.com/FilosofoCaucano/music-machine-learning-backend">Models and API on GitHub</a><a class="btn sky" href="https://github.com/FilosofoCaucano/music-machine-learning-frontend">Web app on GitHub</a></p>
       </div>
       <div class="turn" data-model="music-machine-learning-backend">
         <img src="../assets/dioramas/music-machine-learning-backend.webp" srcset="../assets/dioramas/music-machine-learning-backend-480.webp 480w, ../assets/dioramas/music-machine-learning-backend.webp 960w" sizes="(max-width: 860px) 86vw, 560px" width="960" height="960" alt="Model: a charango, a panpipe, a quena and a drum on a round stage, with twelve columns in front and one of them lit." fetchpriority=high>
@@ -55,7 +55,7 @@
     </div>
   </div>
   <main id="story" class="wrap story">
-    <dl class="facts"><dt>Status</dt><dd>Undergraduate thesis, published</dd><dt>Year</dt><dd>2025</dd><dt>Made with</dt><dd>Python, TensorFlow, scikit-learn, Django, React</dd></dl>
+    <dl class="facts"><dt>Status</dt><dd>Undergraduate thesis, with a live demo</dd><dt>Year</dt><dd>2025</dd><dt>Made with</dt><dd>Python, TensorFlow, scikit-learn, Django, JavaScript, React</dd></dl>
     <article>
       <h2>The question</h2>
       <p>Can a program tell a quena from a zampoña, or a charango from a requinto, just by listening? That was my undergraduate thesis at Universidad del Valle.</p>
@@ -63,9 +63,11 @@
       <h2>Three ways to answer it</h2>
       <figure class="bars"><dl><div class=best><dt>Neural network (CNN + MFCC)</dt><dd style="--v:97%"><span>97%</span></dd></div><div><dt>Support vector machine (SVM)</dt><dd style="--v:93%"><span>93%</span></dd></div><div><dt>Ensemble of 12 small networks</dt><dd style="--v:85%"><span>85%</span></dd></div></dl><figcaption>Accuracy on the same 1,380 test clips.</figcaption></figure>
       <p>The best model looks at two things at once: an image of the sound (its spectrogram) and a short description of its timbre (the MFCC). The hardest pair was bombo and cajón, two low-pitched drums.</p>
-      <figure class="shot"><img src="../assets/img/andean-instruments.webp" width="880" height="550" loading="lazy" alt="The web app, with the project description and the menu to pick a model."><figcaption>The web app, called Kupkwa. For each recording it shows the instrument, the probabilities, the spectrogram and the waveform.</figcaption></figure>
+      <h2>On your own device</h2>
+      <p>The first version of the app sent each recording to a server. The network is small, with 108,044 weights, so I wrote it out in plain JavaScript. Now the page works out the spectrogram and runs the network on your device, and the audio never leaves it.</p>
+      <figure class="shot"><img src="../assets/img/andean-instruments.webp" width="880" height="495" loading="lazy" alt="Twelve instruments stand on plinths in front of the mountains. The plinth of the charango rises to 100: that is what is playing."><figcaption>The web app, called Kupkwa. Choose a recording or use the microphone, and each plinth rises with its probability.</figcaption></figure>
       <h2>What to keep in mind</h2>
-      <ul><li>The data includes altered copies of some recordings and was split at random, so versions of one recording may be in both training and test. With new recordings the accuracy could be lower.</li><li>Each clip gets one answer, so it doesn&#x27;t separate instruments that play together.</li></ul>
+      <ul><li>The data includes altered copies of some recordings and was split at random, so versions of one recording may be in both training and test.</li><li>New recordings are harder. Of 29 from outside the dataset, it named 12 exactly and got the family right in 11 more.</li><li>Each clip gets one answer, so it doesn&#x27;t separate instruments that play together.</li></ul>
     </article>
   </main>
   <a class="nextstop light" style="--bg:#1747D6" href="carga-brava.html"><span class="wrap"><span><small>Next stop</small><strong>Carga Brava</strong><span>A truck game across Valle del Cauca, from the coffee mountains to the Pacific port.</span></span><img src="../assets/dioramas/carga-brava.webp" srcset="../assets/dioramas/carga-brava-480.webp 480w, ../assets/dioramas/carga-brava.webp 960w" sizes="(max-width: 860px) 86vw, 300px" width="960" height="960" alt="" loading=lazy></span></a>

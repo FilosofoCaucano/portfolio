@@ -46,7 +46,7 @@
         <p class="back"><a href="../es.html#projects">Todos los proyectos</a></p>
         <h1>Reconocimiento de instrumentos andinos</h1>
         <p class="lede">Le das una grabación y te dice cuál de 12 instrumentos de la música andina está sonando.</p>
-        <p class="actions"><a class="btn sun" href="https://hdl.handle.net/10893/38602">Tesis publicada</a><a class="btn sky" href="https://github.com/FilosofoCaucano/music-machine-learning-backend">Modelos y API en GitHub</a><a class="btn sky" href="https://github.com/FilosofoCaucano/music-machine-learning-frontend">Aplicación web en GitHub</a></p>
+        <p class="actions"><a class="btn sun" href="https://filosofocaucano.github.io/music-machine-learning-frontend/">Probarlo en el navegador</a><a class="btn sky" href="https://hdl.handle.net/10893/38602">Tesis publicada</a><a class="btn sky" href="https://github.com/FilosofoCaucano/music-machine-learning-backend">Modelos y API en GitHub</a><a class="btn sky" href="https://github.com/FilosofoCaucano/music-machine-learning-frontend">Aplicación web en GitHub</a></p>
       </div>
       <div class="turn" data-model="music-machine-learning-backend">
         <img src="../assets/dioramas/music-machine-learning-backend.webp" srcset="../assets/dioramas/music-machine-learning-backend-480.webp 480w, ../assets/dioramas/music-machine-learning-backend.webp 960w" sizes="(max-width: 860px) 86vw, 560px" width="960" height="960" alt="Maqueta: un charango, una zampoña, una quena y un bombo en una tarima redonda, con doce columnas al frente y una encendida." fetchpriority=high>
@@ -55,7 +55,7 @@
     </div>
   </div>
   <main id="story" class="wrap story">
-    <dl class="facts"><dt>Estado</dt><dd>Trabajo de grado, publicado</dd><dt>Año</dt><dd>2025</dd><dt>Hecho con</dt><dd>Python, TensorFlow, scikit-learn, Django, React</dd></dl>
+    <dl class="facts"><dt>Estado</dt><dd>Trabajo de grado, con demostración en línea</dd><dt>Año</dt><dd>2025</dd><dt>Hecho con</dt><dd>Python, TensorFlow, scikit-learn, Django, JavaScript, React</dd></dl>
     <article>
       <h2>La pregunta</h2>
       <p>¿Puede un programa distinguir una quena de una zampoña, o un charango de un requinto, solo con oírlos? Ese fue mi trabajo de grado en la Universidad del Valle.</p>
@@ -63,9 +63,11 @@
       <h2>Tres formas de responderla</h2>
       <figure class="bars"><dl><div class=best><dt>Red neuronal (CNN + MFCC)</dt><dd style="--v:97%"><span>97 %</span></dd></div><div><dt>Máquina de vectores (SVM)</dt><dd style="--v:93%"><span>93 %</span></dd></div><div><dt>Ensamble de 12 redes pequeñas</dt><dd style="--v:85%"><span>85 %</span></dd></div></dl><figcaption>Aciertos en los mismos 1.380 audios de prueba.</figcaption></figure>
       <p>El mejor modelo mira dos cosas a la vez: una imagen del sonido (el espectrograma) y una descripción corta de su timbre (los MFCC). El par más difícil fue el bombo y el cajón, dos tambores graves.</p>
-      <figure class="shot"><img src="../assets/img/andean-instruments.webp" width="880" height="550" loading="lazy" alt="La aplicación web, con la descripción del proyecto y el menú para escoger el modelo."><figcaption>La aplicación web, llamada Kupkwa. De cada grabación muestra el instrumento, las probabilidades, el espectrograma y la onda.</figcaption></figure>
+      <h2>En tu propio equipo</h2>
+      <p>La primera versión de la aplicación mandaba cada grabación a un servidor. La red es pequeña, de 108.044 pesos, así que la escribí en JavaScript puro. Ahora la página calcula el espectrograma y corre la red en tu equipo, y el audio no sale de ahí.</p>
+      <figure class="shot"><img src="../assets/img/andean-instruments.webp" width="880" height="495" loading="lazy" alt="Doce instrumentos sobre pedestales, delante de las montañas. El pedestal del charango sube hasta 100: es el que está sonando."><figcaption>La aplicación web, llamada Kupkwa. Escoges una grabación o usas el micrófono, y cada pedestal sube según su probabilidad.</figcaption></figure>
       <h2>Lo que hay que tener en cuenta</h2>
-      <ul><li>Los datos incluyen copias modificadas de algunas grabaciones y se repartieron al azar, así que puede haber versiones de una misma grabación en el entrenamiento y en la prueba. Con grabaciones nuevas podría acertar menos.</li><li>Cada audio recibe una sola respuesta: no separa instrumentos que suenan juntos.</li></ul>
+      <ul><li>Los datos incluyen copias modificadas de algunas grabaciones y se repartieron al azar, así que puede haber versiones de una misma grabación en el entrenamiento y en la prueba.</li><li>Con grabaciones nuevas le cuesta más. De 29 que no estaban en los datos, acertó el instrumento en 12 y la familia en otras 11.</li><li>Cada audio recibe una sola respuesta: no separa instrumentos que suenan juntos.</li></ul>
     </article>
   </main>
   <a class="nextstop light" style="--bg:#1747D6" href="carga-brava.html"><span class="wrap"><span><small>Siguiente parada</small><strong>Carga Brava</strong><span>Un juego de camiones por el Valle del Cauca, de la montaña cafetera al puerto del Pacífico.</span></span><img src="../assets/dioramas/carga-brava.webp" srcset="../assets/dioramas/carga-brava-480.webp 480w, ../assets/dioramas/carga-brava.webp 960w" sizes="(max-width: 860px) 86vw, 300px" width="960" height="960" alt="" loading=lazy></span></a>

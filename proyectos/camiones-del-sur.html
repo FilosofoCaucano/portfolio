@@ -46,7 +46,7 @@
         <p class="back"><a href="../es.html#projects">Todos los proyectos</a></p>
         <h1>Camiones del sur</h1>
         <p class="lede">Un juego de transporte: tomas un encargo, cargas, entregas a tiempo y mejoras el camión.</p>
-        <p class="actions"><a class="btn sun" href="https://github.com/FilosofoCaucano/camiones-del-sur">Código en GitHub</a></p>
+        <p class="actions"><a class="btn sun" href="https://github.com/FilosofoCaucano/camiones-del-sur/releases/latest/download/CamionesDelSur.exe">Descargar para Windows</a><a class="btn sky" href="https://github.com/FilosofoCaucano/camiones-del-sur">Código en GitHub</a></p>
       </div>
       <div class="turn" data-model="camiones-del-sur">
         <img src="../assets/dioramas/camiones-del-sur.webp" srcset="../assets/dioramas/camiones-del-sur-480.webp 480w, ../assets/dioramas/camiones-del-sur.webp 960w" sizes="(max-width: 860px) 86vw, 560px" width="960" height="960" alt="Maqueta: un camión blanco con cajas de colores en una carretera entre dos ciudades, con un marcador de mapa sobre una de ellas." fetchpriority=high>
@@ -55,14 +55,16 @@
     </div>
   </div>
   <main id="story" class="wrap story">
-    <dl class="facts"><dt>Estado</dt><dd>Jugable</dd><dt>Año</dt><dd>2026</dd><dt>Hecho con</dt><dd>Python, ursina, Panda3D</dd></dl>
+    <dl class="facts"><dt>Estado</dt><dd>Versión 1.0 para Windows</dd><dt>Año</dt><dd>2026</dd><dt>Hecho con</dt><dd>Python, ursina, Panda3D</dd></dl>
     <article>
       <h2>El juego</h2>
       <p>Aceptas un encargo, conduces hasta la ciudad donde está la mercancía, la cargas y la llevas a su destino. Llegar pronto paga más. Llegar tarde, o con el camión destrozado, paga menos. El consumo sube con la velocidad, con el peso y si te sales de la vía.</p>
-      <figure class="shot"><img src="../assets/img/camiones-del-sur.webp" width="880" height="495" loading="lazy" alt="Un camión blanco sale de Bogotá con una entrega para Barranquilla, visto desde atrás."></figure>
+      <figure class="shot"><img src="../assets/img/camiones-del-sur.webp" width="880" height="495" loading="lazy" alt="Un camión blanco, visto desde atrás, entra a Bogotá con una entrega. Una columna de luz marca la plaza."></figure>
       <h2>Las reglas aparte de los gráficos</h2>
       <p>Las reglas del juego (dinero, gasolina, desgaste, encargos, choques) viven en una capa que no sabe nada de gráficos. Por eso una prueba puede simular un viaje entero en milisegundos, sin abrir una ventana.</p>
       <p>Las ciudades, la carga y las mejoras son archivos JSON. Agregar una ciudad es escribir su posición y conectarla a la red de carreteras. Con eso aparece en el mundo, en el minimapa y en los encargos, sin tocar código.</p>
+      <h2>De 27 segundos a uno</h2>
+      <p>La primera versión ponía cada árbol y cada ventana como una pieza suelta, y el país tardaba 27 segundos en aparecer. Ahora el código lo escribe todo en unas pocas mallas grandes. El país está listo en más o menos un segundo, y en el mismo portátil el juego pasó de 48 a 65 cuadros por segundo.</p>
       <h2>El error que dejó todo blanco</h2>
       <p>Una versión nueva de la biblioteca gráfica empezó a esperar los colores de 0 a 1 en vez de 0 a 255, y no avisaba. La forma vieja estaba en 35 sitios, así que todo el juego se veía quemado sin un solo mensaje de error. La versión quedó fija y el porqué quedó escrito.</p>
     </article>
