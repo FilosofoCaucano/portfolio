@@ -23,20 +23,22 @@ for name, text in made.items():
     check(f.exists() and f.read_text(encoding="utf-8") == text, f"{name} is out of date: run python build/build.py")
 
 
-# 2. Every text has both languages.
-def pairs(x, where):
+# 2. Every text has the three languages.
+def texts(x, where):
+    if isinstance(x, tuple) and x[0] == "steps":
+        x = x[2:]  # the steps themselves are code, only the caption is text
     if isinstance(x, dict):
         for k, v in x.items():
-            pairs(v, f"{where}.{k}")
-    elif isinstance(x, tuple) and len(x) == 2 and all(isinstance(s, str) for s in x):
-        check(bool(x[0]) == bool(x[1]), f"missing language in {where}: {x}")
+            texts(v, f"{where}.{k}")
+    elif isinstance(x, tuple) and all(isinstance(s, str) for s in x):
+        check(len(x) == len(build.LANGS) and all(x), f"missing language in {where}: {x}")
     elif isinstance(x, (list, tuple)):
         for i, v in enumerate(x):
-            pairs(v, f"{where}[{i}]")
+            texts(v, f"{where}[{i}]")
 
 
 for name, data in (("UI", UI), ("HOME", HOME), ("PROJECTS", PROJECTS), ("MORE", MORE)):
-    pairs(data, name)
+    texts(data, name)
 
 
 # 3. Links, pictures, headings and ids of every page.

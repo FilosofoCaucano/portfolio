@@ -2,11 +2,13 @@
 
 # Portfolio
 
-My personal site, in English and Spanish: **[open it](https://main.dvp96gnnlun1.amplifyapp.com)**.
+My personal site, in English, Spanish and Portuguese: **[open it](https://main.dvp96gnnlun1.amplifyapp.com)**.
 
 The home page is a map. A road leaves a village of Valle del Cauca and joins nine projects, each with a model that shows what it does. By night the windows light up. Every project has its own page, and there you can turn the model.
 
-> **En español:** mi sitio personal, en inglés y español. El inicio es un mapa: una carretera sale de un pueblo del Valle del Cauca y une nueve proyectos, cada uno con su maqueta. Todos los textos están en `build/content.py`, en los dos idiomas.
+> **En español:** mi sitio personal, en inglés, español y portugués. El inicio es un mapa: una carretera sale de un pueblo del Valle del Cauca y une nueve proyectos, cada uno con su maqueta. Todos los textos están en `build/content.py`, en los tres idiomas.
+>
+> **Em português:** meu site pessoal, em inglês, espanhol e português. O início é um mapa: uma estrada sai de um povoado do Valle del Cauca e une nove projetos, cada um com a sua maquete.
 
 ## How it's made
 
@@ -35,7 +37,7 @@ To see it on your computer, run `python -m http.server` in this folder and open 
 python build/check.py
 ```
 
-It checks that the pages are up to date, that every text has both languages, that links and pictures exist, and that text has enough contrast on every colour. GitHub Actions runs it on every change.
+It checks that the pages are up to date, that every text has the three languages, that links and pictures exist, and that text has enough contrast on every colour. GitHub Actions runs it on every change.
 
 ## Deploy
 

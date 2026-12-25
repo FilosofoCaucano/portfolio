@@ -1,4 +1,4 @@
-"""Writes the CV in English and Spanish as PDF, one page each.   python build/cv.py"""
+"""Writes the CV in English, Spanish and Portuguese as PDF, one page each.   python build/cv.py"""
 import functools
 import http.server
 import threading
@@ -80,6 +80,40 @@ CV = {
             "<b>Certificados:</b> Vector Database Fundamentals (4 cursos, IBM / Coursera, 2026); AWS Cloud Technical Essentials (Coursera, 2026); Meta Backend Developer (Coursera, 2026); Introduction to LoRaWAN (Semtech, 2026); HCIA-IoT (Huawei, 2026); AutoCAD 2D y 3D (SENA, 2026); Bases de Datos Relacionales (Coursera, 2024). En curso: competencias eléctricas CONTE (prevista para 2027)."),
         "langs": ("Idiomas", "Español (nativo), inglés (B2+), portugués (básico)."),
     },
+    "pt": {
+        "title": "Engenheiro de Sistemas. Backend, IoT e nuvem", "place": "Tuluá, Valle del Cauca, Colômbia", "site": (SITE + "pt.html", "Portfólio"),
+        "profile": ("Perfil", "Engenheiro de Sistemas (Universidad del Valle, 2025), com registro profissional no COPNIA, o conselho de engenharia da Colômbia. Trabalho onde o software encontra a infraestrutura física: hoje mantenho e desenvolvo software interno na AWS e faço auditoria de iluminação pública com ferramentas SIG e análise de dados. Meu foco técnico é o backend em Python, SQL e APIs REST, com formação em machine learning, IA generativa (RAG e bancos de dados vetoriais), IoT, LoRaWAN e AWS. Sigo rumo à engenharia de nuvem, com disponibilidade para trabalho remoto e para mudança."),
+        "work": ("Experiência", [
+            ("Engenheiro de Sistemas de Informação", "INTECOAL S.A.S., fiscalização de iluminação pública", "jul. 2025 – hoje", [
+                "Mantenho e amplio a plataforma interna de inventário e solicitações: Next.js, GraphQL e Cognito na AWS Amplify.",
+                "Desenvolvo um módulo web de faturamento e arrecadação, hospedado na AWS.",
+                "Levanto e georreferencio a infraestrutura elétrica com ferramentas SIG, em um inventário consolidado.",
+                "Verifico se a iluminação de vários municípios, incluindo Tuluá, cumpre o RETILAP, o regulamento colombiano.",
+                "Elaboro relatórios para órgãos públicos e procuro inconsistências nos dados de consumo e faturamento.",
+                "Administro o Microsoft 365, os backups na nuvem e o plano de manutenção dos equipamentos."]),
+            ("Assistente técnico e suporte de software", "Globalatam", "2024 – 2025", [
+                "Instalei, configurei e reparei software em máquinas de diagnóstico automotivo (alinhadores, sensores).",
+                "Levantei requisitos técnicos e os documentei conforme ISO/IEC/IEEE 29148:2018 e ISO 24641:2023.",
+                "Atendi clientes diretamente e fiz sites corporativos, com ferramentas de acesso remoto."])]),
+        "skills": ("Habilidades", [
+            ("Linguagens", "Python, SQL, JavaScript, TypeScript"), ("Bancos de dados", "PostgreSQL, MySQL, SQL Server, MongoDB, SQLite"),
+            ("Backend e APIs", "FastAPI, Django REST, NestJS, Next.js, Spring Boot, design REST, autenticação JWT"),
+            ("IA e ML", "TensorFlow, scikit-learn, Keras; RAG, embeddings, busca por similaridade, LangChain, bancos vetoriais (pgvector, ChromaDB, MongoDB, Cassandra)"),
+            ("Nuvem e DevOps", "AWS (S3, Lambda, Amplify), Docker, Git, GitHub Actions, Nginx, Railway, Vercel"),
+            ("SIG, IoT e TI", "ArcGIS, georreferenciamento, LoRaWAN, HCIA-IoT, AutoCAD 2D/3D, Microsoft 365, suporte técnico")]),
+        "projects": ("Projetos", [
+            ("Reconhecimento de instrumentos andinos", "2025", f"Trabalho de conclusão de curso, {a('https://hdl.handle.net/10893/38602', 'publicado')}. Identifica 12 instrumentos em um áudio com redes convolucionais e MFCC: 97% de acerto em 1.380 áudios de teste. Django e React. {a('https://filosofocaucano.github.io/music-machine-learning-frontend/', 'Testar')}"),
+            ("Colombia se puebla", "2026", f"Mapa interativo de quando foi fundado cada um dos 1.122 municípios da Colômbia, com a fonte de cada data. Wikidata (SPARQL), GeoJSON e Canvas; os dados podem ser baixados em CSV. {a('https://colombiasepuebla.com/', 'Abrir')}"),
+            ("TallerTech", "2024", f"Gestão de oficinas mecânicas, feito em equipe: FastAPI, React e PostgreSQL com Docker Compose. {a(GH + 'TallerTech', 'Código')}"),
+            ("Nó de telemetria de solo", "2026", f"ESP32 que manda leituras de sensores por MQTT, com modelo para AWS IoT Core e DynamoDB. Em desenvolvimento, simulado. {a(GH + 'soil-telemetry-node', 'Código')}"),
+            ("Carga Brava", "2026", f"Simulador de caminhões em Godot 4 para Android e navegador: mapa aberto, física própria, três idiomas e testes automáticos. {a('https://filosofocaucano.github.io/carga-brava/', 'Jogar')}"),
+            ("Rackituq", "2025", f"Linguagem de programação própria: gramática, interpretador e avaliador em Racket. {a(GH + 'rackituq', 'Código')}"),
+            ("Cenit", "2026", f"Os dois dias do ano em que o sol passa pelo zênite de cada município. Web, Android e PC. {a('https://filosofocaucano.github.io/cenit/', 'Abrir')}")]),
+        "study": ("Formação", [
+            ("Engenharia de Sistemas", "Universidad del Valle, Tuluá. Formado com excelência acadêmica", "2020 – 2025")],
+            "<b>Certificados:</b> Vector Database Fundamentals (4 cursos, IBM / Coursera, 2026); AWS Cloud Technical Essentials (Coursera, 2026); Meta Backend Developer (Coursera, 2026); Introduction to LoRaWAN (Semtech, 2026); HCIA-IoT (Huawei, 2026); AutoCAD 2D e 3D (SENA, 2026); Bancos de Dados Relacionais (Coursera, 2024). Em andamento: competências elétricas CONTE (prevista para 2027)."),
+        "langs": ("Idiomas", "Espanhol (nativo), inglês (B2+), português (básico)."),
+    },
 }
 
 CSS = """
@@ -121,7 +155,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
             self.send_header("content-type", "image/jpeg")
             self.end_headers()
             self.wfile.write(ART)
-        elif self.path in ("/cv-en", "/cv-es"):
+        elif self.path in [f"/cv-{x}" for x in CV]:
             self.send_response(200)
             self.send_header("content-type", "text/html; charset=utf-8")
             self.end_headers()
