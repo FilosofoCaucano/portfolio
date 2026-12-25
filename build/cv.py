@@ -1,0 +1,147 @@
+"""Writes the CV in English and Spanish as PDF, one page each.   python build/cv.py"""
+import functools
+import http.server
+import threading
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+GH = "https://github.com/FilosofoCaucano/"
+SITE = "https://main.dvp96gnnlun1.amplifyapp.com/"
+a = lambda href, text: f'<a href="{href}">{text}</a>'
+
+CV = {
+    "en": {
+        "title": "Systems Engineer. Backend, IoT and cloud", "place": "Tuluá, Valle del Cauca, Colombia", "site": (SITE, "Portfolio"),
+        "profile": ("Profile", "Systems Engineer (Universidad del Valle, 2025), registered with COPNIA, the Colombian engineering council. I work where software meets physical infrastructure: today I audit public-lighting networks in the field, with data analysis, GIS tools and technical reports under regulation. My technical focus is backend development in Python, SQL and REST APIs, backed by training in machine learning, generative AI (RAG and vector databases), IoT, LoRaWAN and AWS. I'm building toward a cloud engineering role, and I'm open to remote work with international teams and to relocation."),
+        "work": ("Experience", [
+            ("Systems Engineer, technical oversight", "INTECOAL S.A.S., public-lighting oversight and consulting", "2025 – Present", [
+                "Audit public lighting in several municipalities for compliance with RETILAP, the Colombian lighting regulation, including the Tuluá contract: installation, maintenance and condition of the luminaires.",
+                "Survey and geo-reference electrical assets with GIS tools, in one consolidated inventory for follow-up and audits.",
+                "Write technical oversight reports and verification records for government entities.",
+                "Analyze consumption and network-status data to detect billing and maintenance inconsistencies.",
+                "Provide IT support and systems maintenance for the company, including Microsoft 365 administration."]),
+            ("Technical assistant and software support", "Globalatam", "2024", [
+                "Installed, configured and repaired software on automotive diagnostic machinery (wheel aligners, sensors).",
+                "Gathered technical requirements and wrote documentation following ISO/IEC/IEEE 29148:2018 and ISO 24641:2023.",
+                "Supported clients directly and built corporate websites, working through remote-access tools."])]),
+        "skills": ("Skills", [
+            ("Languages", "Python, SQL, JavaScript, TypeScript"), ("Databases", "PostgreSQL, MySQL, SQL Server, MongoDB, SQLite"),
+            ("Backend and APIs", "FastAPI, Django REST, NestJS, Next.js, Spring Boot, REST design, JWT authentication"),
+            ("AI and ML", "TensorFlow, scikit-learn, Keras; RAG, embeddings, similarity search, LangChain, vector databases (pgvector, ChromaDB, MongoDB, Cassandra)"),
+            ("Cloud and DevOps", "AWS (S3, Lambda, Amplify), Docker, Git, GitHub Actions, Nginx, Railway, Vercel"),
+            ("GIS, IoT and IT", "ArcGIS, asset geo-referencing, LoRaWAN, HCIA-IoT, AutoCAD 2D/3D, Microsoft 365, technical support")]),
+        "projects": ("Projects", [
+            ("Andean instrument recognition", "2025", f"Undergraduate thesis, {a('https://hdl.handle.net/10893/38602', 'published')}. Identifies 12 instruments from audio with convolutional networks and MFCC: 97% accuracy on 1,380 test clips. Django API and React web app."),
+            ("TallerTech", "2024", f"Management system for auto repair shops, built as a team: FastAPI, React and PostgreSQL with Docker Compose. {a(GH + 'TallerTech', 'Code')}"),
+            ("Soil telemetry node", "2026", f"ESP32 sending sensor readings over MQTT, with an AWS IoT Core and DynamoDB template. In development, simulated. {a(GH + 'soil-telemetry-node', 'Code')}"),
+            ("Carga Brava", "2026", f"Truck simulator in Godot 4 for Android and the browser: open map, its own physics, three languages, automatic tests. {a('https://filosofocaucano.github.io/carga-brava/', 'Play')}"),
+            ("Rackituq", "2025", f"A programming language of my own: grammar, interpreter and evaluator in Racket. {a(GH + 'rackituq', 'Code')}"),
+            ("Cenit", "2026", f"Desktop app that finds the two days a year when the sun passes overhead in each Colombian town. {a(GH + 'cenit', 'Code')}")]),
+        "study": ("Education", [
+            ("Systems Engineering", "Universidad del Valle, Tuluá. Graduated with Academic Excellence", "2020 – 2025")],
+            "<b>Certificates:</b> Vector Database Fundamentals (4 courses, IBM / Coursera, 2026); AWS Cloud Technical Essentials (Coursera, 2026); Meta Backend Developer (Coursera, 2026); Introduction to LoRaWAN (Semtech, 2026); HCIA-IoT (Huawei, 2026); AutoCAD 2D and 3D (SENA, 2026); Relational Databases (Coursera, 2024). In progress: CONTE electrical competency (expected 2027)."),
+        "langs": ("Languages", "Spanish (native), English (B2+), Portuguese (basic)."),
+    },
+    "es": {
+        "title": "Ingeniero de Sistemas. Backend, IoT y nube", "place": "Tuluá, Valle del Cauca, Colombia", "site": (SITE + "es.html", "Portafolio"),
+        "profile": ("Perfil", "Ingeniero de Sistemas (Universidad del Valle, 2025) con matrícula profesional COPNIA. Trabajo donde el software se encuentra con la infraestructura física: hoy hago interventoría de redes de alumbrado público en campo, con análisis de datos, herramientas SIG e informes técnicos bajo normativa. Mi enfoque técnico es el backend en Python, SQL y APIs REST, con formación en machine learning, IA generativa (RAG y bases de datos vectoriales), IoT, LoRaWAN y AWS. Voy hacia la ingeniería de nube, con disponibilidad para trabajo remoto y para reubicarme."),
+        "work": ("Experiencia", [
+            ("Ingeniero de Sistemas, interventoría técnica", "INTECOAL S.A.S., interventoría y consultoría de alumbrado", "2025 – Actualidad", [
+                "Verifico que el alumbrado público de varios municipios cumpla el RETILAP, incluido el contrato de Tuluá: instalación, mantenimiento y estado de las luminarias.",
+                "Levanto y georreferencio la infraestructura eléctrica con herramientas SIG, en un inventario consolidado para seguimiento y auditoría.",
+                "Elaboro informes técnicos de interventoría y actas de verificación para entidades de gobierno.",
+                "Analizo datos de consumo y estado de la red para detectar inconsistencias en facturación y mantenimiento.",
+                "Doy soporte de TI y mantenimiento de sistemas a la empresa, incluida la administración de Microsoft 365."]),
+            ("Asistente técnico y soporte en software", "Globalatam", "2024", [
+                "Instalé, configuré y reparé software en maquinaria automotriz de diagnóstico (alineadoras, sensores).",
+                "Levanté requerimientos técnicos y documenté bajo ISO/IEC/IEEE 29148:2018 e ISO 24641:2023.",
+                "Atendí clientes directamente e hice sitios web corporativos, con herramientas de acceso remoto."])]),
+        "skills": ("Habilidades", [
+            ("Lenguajes", "Python, SQL, JavaScript, TypeScript"), ("Bases de datos", "PostgreSQL, MySQL, SQL Server, MongoDB, SQLite"),
+            ("Backend y APIs", "FastAPI, Django REST, NestJS, Next.js, Spring Boot, diseño REST, autenticación JWT"),
+            ("IA y ML", "TensorFlow, scikit-learn, Keras; RAG, embeddings, búsqueda por similitud, LangChain, bases vectoriales (pgvector, ChromaDB, MongoDB, Cassandra)"),
+            ("Nube y DevOps", "AWS (S3, Lambda, Amplify), Docker, Git, GitHub Actions, Nginx, Railway, Vercel"),
+            ("SIG, IoT y TI", "ArcGIS, georreferenciación de activos, LoRaWAN, HCIA-IoT, AutoCAD 2D/3D, Microsoft 365, soporte técnico")]),
+        "projects": ("Proyectos", [
+            ("Reconocimiento de instrumentos andinos", "2025", f"Trabajo de grado, {a('https://hdl.handle.net/10893/38602', 'publicado')}. Identifica 12 instrumentos en un audio con redes convolucionales y MFCC: 97 % de acierto en 1.380 audios de prueba. API en Django y web en React."),
+            ("TallerTech", "2024", f"Gestión de talleres automotrices, hecho en equipo: FastAPI, React y PostgreSQL con Docker Compose. {a(GH + 'TallerTech', 'Código')}"),
+            ("Nodo de telemetría de suelo", "2026", f"ESP32 que manda lecturas de sensores por MQTT, con plantilla para AWS IoT Core y DynamoDB. En desarrollo, simulado. {a(GH + 'soil-telemetry-node', 'Código')}"),
+            ("Carga Brava", "2026", f"Simulador de camiones en Godot 4 para Android y navegador: mapa abierto, física propia, tres idiomas y pruebas automáticas. {a('https://filosofocaucano.github.io/carga-brava/', 'Jugar')}"),
+            ("Rackituq", "2025", f"Lenguaje de programación propio: gramática, intérprete y evaluador en Racket. {a(GH + 'rackituq', 'Código')}"),
+            ("Cenit", "2026", f"App de escritorio que encuentra los dos días del año en que el sol pasa por el cenit de cada municipio. {a(GH + 'cenit', 'Código')}")]),
+        "study": ("Formación", [
+            ("Ingeniería de Sistemas", "Universidad del Valle, sede Tuluá. Grado con excelencia académica", "2020 – 2025")],
+            "<b>Certificados:</b> Vector Database Fundamentals (4 cursos, IBM / Coursera, 2026); AWS Cloud Technical Essentials (Coursera, 2026); Meta Backend Developer (Coursera, 2026); Introduction to LoRaWAN (Semtech, 2026); HCIA-IoT (Huawei, 2026); AutoCAD 2D y 3D (SENA, 2026); Bases de Datos Relacionales (Coursera, 2024). En curso: competencias eléctricas CONTE (prevista para 2027)."),
+        "langs": ("Idiomas", "Español (nativo), inglés (B2+), portugués (básico)."),
+    },
+}
+
+CSS = """
+@font-face { font-family: Rubik; src: url(assets/fonts/rubik-800.woff2); font-weight: 800 } @font-face { font-family: Atkinson; src: url(assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2); font-weight: 400 } @font-face { font-family: Atkinson; src: url(assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2); font-weight: 700 }
+@page { size: Letter; margin: 0 } * { box-sizing: border-box; margin: 0 } body { width: 8.5in; height: 11in; font: 8.95pt/1.33 Atkinson; color: #14231C; -webkit-print-color-adjust: exact }
+header { height: 1.72in; padding: .3in .5in 0; color: #F4EFE2; background: #1747D6 url(ART) 0 0 / 100% 100% }
+.art { width: 8.5in; height: 1.72in; background: #1747D6 url(/assets/img/valley-day.webp) right -.1in bottom -.02in / auto 2.45in no-repeat; position: relative } .art::before { content: ''; position: absolute; inset: 0 3.3in 0 0; background: #1747D6; clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%) }
+h1 { font: 800 23pt/1 Rubik; letter-spacing: -.02em } header p { font-size: 9.4pt; margin-top: 4pt } header .role { font-size: 11pt; font-weight: 700; margin-top: 5pt } header a { color: inherit }
+main { padding: .16in .5in 0; display: grid; grid-template-columns: 1in 1fr; gap: 6.5pt 14pt } h2 { font: 800 10.4pt/1.25 Rubik; color: #1747D6 } h3 { font: 700 9.4pt/1.3 Atkinson; display: flex; justify-content: space-between; gap: 12pt } h3 span { font-weight: 400 } h3 time { font-weight: 400; white-space: nowrap }
+section { border-top: 1.6pt solid #E2B23C; padding-top: 4pt } h2 { border-top: 1.6pt solid #E2B23C; padding-top: 4pt } ul { padding-left: 10pt; margin: 1pt 0 4pt } ul:last-child { margin-bottom: 0 } li::marker { content: '▪ '; color: #B5871F } p + p { margin-top: 1.6pt } a { color: #1747D6 }
+"""
+
+
+ART = b""
+
+
+def page(lang):
+    c = CV[lang]
+    row = lambda name, body: f"<h2>{name}</h2><section>{body}</section>"
+    work = "".join(f"<h3><b>{t}<span>. {w}</span></b><time>{y}</time></h3><ul>{''.join(f'<li>{x}</li>' for x in li)}</ul>" for t, w, y, li in c["work"][1])
+    links = " &nbsp; ".join([c["place"], a("mailto:williamdavidcv@gmail.com", "williamdavidcv@gmail.com")])
+    links2 = " &nbsp; ".join([a("https://www.linkedin.com/in/willian-david-correa-valencia-595247271/", "LinkedIn"), a("https://github.com/FilosofoCaucano", "github.com/FilosofoCaucano"), a(*c["site"])])
+    return (f'<!doctype html><html lang="{lang}"><meta charset="utf-8"><base href="/"><title>Willian David Correa Valencia, CV</title><style>{CSS.replace("ART", "/cv-art.jpg")}</style>'
+            f'<header><h1>Willian David<br>Correa Valencia</h1><p class="role">{c["title"]}</p><p>{links}<br>{links2}</p></header><main>'
+            + row(c["profile"][0], f"<p>{c['profile'][1]}</p>") + row(c["work"][0], work)
+            + row(c["skills"][0], "".join(f"<p><b>{k}:</b> {v}.</p>" for k, v in c["skills"][1]))
+            + row(c["projects"][0], "".join(f"<p><b>{n}</b> ({y}). {t}</p>" for n, y, t in c["projects"][1]))
+            + row(c["study"][0], "".join(f"<h3><b>{t}<span>. {w}</span></b><time>{y}</time></h3>" for t, w, y in c["study"][1]) + f"<p>{c['study'][2]}</p>")
+            + row(c["langs"][0], f"<p>{c['langs'][1]}</p>") + "</main></html>")
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def do_GET(self):
+        if self.path == "/cv-art.jpg":
+            self.send_response(200)
+            self.send_header("content-type", "image/jpeg")
+            self.end_headers()
+            self.wfile.write(ART)
+        elif self.path in ("/cv-en", "/cv-es"):
+            self.send_response(200)
+            self.send_header("content-type", "text/html; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(page(self.path[-2:]).encode())
+        else:
+            super().do_GET()
+
+
+server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=ROOT))
+threading.Thread(target=server.serve_forever, daemon=True).start()
+with sync_playwright() as p:
+    browser = p.chromium.launch()
+    # The valley of the header, as one JPEG: a PDF stores WebP pictures without compression.
+    tab = browser.new_page(viewport={"width": 816, "height": 400}, device_scale_factor=2.5)
+    tab.goto(f"http://127.0.0.1:{server.server_port}/cv-en")
+    tab.evaluate("document.body.innerHTML = '<div class=art></div>'")
+    tab.wait_for_timeout(400)
+    ART = tab.locator(".art").screenshot(type="jpeg", quality=86)
+    for lang in CV:
+        tab = browser.new_page(viewport={"width": 816, "height": 1056})
+        tab.goto(f"http://127.0.0.1:{server.server_port}/cv-{lang}")
+        tab.evaluate("document.fonts.ready")
+        used = tab.evaluate("document.querySelector('main').getBoundingClientRect().bottom / 96")
+        assert used <= 10.8, f"{lang}: the text needs {used:.2f} in and the page has 11"
+        tab.pdf(path=ROOT / f"assets/cv-{lang}.pdf", prefer_css_page_size=True, print_background=True)
+        print(lang, f"{used:.2f} in of 11")
+    browser.close()

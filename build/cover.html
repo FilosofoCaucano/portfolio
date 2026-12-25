@@ -1,0 +1,20 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>cover</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  body { overflow: hidden; width: 100vw; height: 100vh; background: var(--bg) url(../assets/facets.svg); display: grid; grid-template-columns: 1fr 610px; align-items: center; padding-left: 72px; }
+  h1 { font-size: var(--size); line-height: .98; } p { font-size: 31px; line-height: 1.35; margin-top: 24px; max-width: 17em; } small { display: block; margin-top: 26px; font-size: 23px; opacity: .86; max-width: 24em; }
+  img { width: 640px; height: 640px; max-width: none; margin-left: -20px; } .who { position: absolute; left: 72px; bottom: 40px; display: flex; gap: 12px; align-items: center; font: 800 22px var(--display); } .who svg { width: 46px; }
+  .plain { display: block; padding: 56px 64px; background: #1747D6 url(../assets/img/valley-day.webp) 50% 100% / cover; } .plain img, .plain .who { display: none; } .plain h1 { max-width: 7em; font-size: 92px; } .plain p { max-width: 20em; margin-top: 18px; font-size: 29px; }
+</style>
+<body><div><h1></h1><p></p><small></small></div><img alt=""><div class="who"></div></body>
+<script>
+  async function fill(d) {
+    const $ = q => document.querySelector(q);
+    document.body.className = d.ink + (d.id ? '' : ' plain'); document.body.style.setProperty('--bg', d.bg); document.body.style.setProperty('--size', (d.name.length > 30 ? 60 : d.name.length > 20 ? 72 : d.name.length > 13 ? 84 : 100) + 'px');
+    $('h1').textContent = d.name; $('p').textContent = d.line; $('small').textContent = d.stack; $('.who').innerHTML = (await (await fetch('../assets/favicon.svg')).text()).replace('0 -9 64 64', '0 0 64 48') + 'FilosofoCaucano';
+    if (d.id) { $('img').src = '../assets/dioramas/' + d.id + '.webp'; await $('img').decode(); }
+    await document.fonts.load('800 40px Rubik'); await document.fonts.ready; await new Promise(r => setTimeout(r, 120)); window.done = true;
+  }
+</script>
