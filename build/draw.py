@@ -2,7 +2,7 @@
 
     pip install playwright && playwright install chromium
     python build/draw.py            all of them
-    python build/draw.py models     only one group: models, map, valley or covers
+    python build/draw.py models     only one group: models, map, valley, covers or banner
 """
 import base64
 import functools
@@ -17,7 +17,7 @@ from content import MORE, PROJECTS
 
 ROOT = Path(__file__).resolve().parent.parent
 A = ROOT / "assets"
-want = set(sys.argv[1:]) or {"models", "map", "valley", "covers"}
+want = set(sys.argv[1:]) or {"models", "map", "valley", "covers", "banner"}
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -76,4 +76,15 @@ with sync_playwright() as p:
         card.wait_for_function("window.done")
         card.screenshot(path=A / "og.jpg", type="jpeg", quality=88)
         print(len(COVERS) + 1, "covers")
+    if "banner" in want:
+        for night in (False, True):
+            t = "night" if night else "day"
+            strip = page.evaluate("n => strip(1600, 560, n, 1.12)", night)
+            card = browser.new_page(viewport={"width": 1600, "height": 560})
+            card.goto(HERE + "/build/cover.html")
+            card.evaluate("""s => { document.body.style.cssText = `display:block;padding:70px 80px;color:#F4EFE2;background:url(${s})`;
+                document.body.innerHTML = '<h1 style="font-size:70px;white-space:nowrap">Willian David Correa</h1><p style="font-size:30px;margin-top:14px;max-width:none">Systems engineer. AWS cloud, IoT and Python</p>'; }""", strip)
+            card.evaluate("document.fonts.load('800 40px Rubik').then(() => document.fonts.ready)")
+            card.wait_for_timeout(200)
+            card.screenshot(path=A / f"covers/banner-{t}.jpg", type="jpeg", quality=88)
     browser.close()

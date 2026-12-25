@@ -17,4 +17,6 @@ window.names = Object.keys(dioramas); window.topNames = Object.keys(tops);
 window.model = slug => snap(dioramaScene(slug).scene, frame(), 960, 960);
 window.fromAbove = n => { const [fn, half, tall, w] = tops[n]; return snap(...above(fn, half, tall), w, w * tall)[0]; };
 window.valley = (w, h, night, type, q) => { const c = document.createElement('canvas'), v = new Valley(c, { quality: 2 }); v.setNight(night); v.resize(w * 2, h * 2, 1); v.draw(6); const u = out(c, w, h, type, q); free(v.r); return u; };
+// Wider than the home page: the snow peak and the road both fit in a strip.
+window.strip = (w, h, night, zoom) => { const c = document.createElement('canvas'), v = new Valley(c, { quality: 2 }); v.setNight(night); v.resize(w * 2, h * 2, 1); const H = h * 2 * zoom, W = H * 16 / 9; v.camera.setViewOffset(W, H, (W - w * 2) / 2, H - h * 2, w * 2, h * 2); v.draw(6); const u = out(c, w, h, 'image/jpeg', .92); free(v.r); return u; };
 window.ready = true;
