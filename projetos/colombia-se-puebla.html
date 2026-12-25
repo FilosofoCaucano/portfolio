@@ -48,7 +48,7 @@
         <p class="back"><a href="../pt.html#projects">Todos os projetos</a></p>
         <h1>Colombia se puebla</h1>
         <p class="lede">Um mapa em que os 1.122 municípios da Colômbia se acendem no ano em que cada um foi fundado.</p>
-        <p class="actions"><a class="btn sun" href="https://colombiasepuebla.com/">Abrir o mapa</a><a class="btn sky" href="https://colombiasepuebla.com/municipios.csv">Baixar os dados</a></p>
+        <p class="actions"><a class="btn sun" href="https://colombiasepuebla.com/?lang=pt">Abrir o mapa</a><a class="btn sky" href="https://colombiasepuebla.com/municipios.csv">Baixar os dados</a></p>
       </div>
       <div class="turn" data-model="colombia-se-puebla">
         <img src="../assets/dioramas/colombia-se-puebla.webp" srcset="../assets/dioramas/colombia-se-puebla-480.webp 480w, ../assets/dioramas/colombia-se-puebla.webp 960w" sizes="(max-width: 860px) 86vw, 560px" width="960" height="960" alt="Maquete: um grande mapa da Colômbia, feito de hexágonos coloridos, na praça de um povoado, com uma coluna por século à frente." fetchpriority=high>
@@ -57,7 +57,7 @@
     </div>
   </div>
   <main id="story" class="wrap story">
-    <dl class="facts"><dt>Situação</dt><dd>No ar em colombiasepuebla.com, em espanhol</dd><dt>Ano</dt><dd>2026</dd><dt>Feito com</dt><dd>JavaScript, Canvas, GeoJSON, Wikidata (SPARQL), Node.js, Cloudflare</dd></dl>
+    <dl class="facts"><dt>Situação</dt><dd>No ar em colombiasepuebla.com, em três idiomas</dd><dt>Ano</dt><dd>2026</dd><dt>Feito com</dt><dd>JavaScript, Canvas, GeoJSON, Wikidata (SPARQL), Node.js, Cloudflare</dd></dl>
     <article>
       <h2>Um país que se acende</h2>
       <p>Aperte o play e os anos correm de 1507 a 2019. Cada município se acende quando chega o seu ano: primeiro os portos do Caribe e o planalto frio, depois as encostas do café e, no fim, as planícies e a selva.</p>
@@ -66,7 +66,7 @@
       <p>Clique num município e ele diz de onde saiu o seu ano: as palavras exatas da fonte, a referência que ela cita e um link para conferir. Bojacá diz que foi fundada em 1507, trinta anos antes de os espanhóis chegarem àquela planície. Por isso o mapa marca a data como duvidosa em vez de repeti-la.</p>
       <figure class="bars"><dl><div class=best><dt>Data exata, sem documento</dt><dd style="--v:85%"><span>85%</span></dd></div><div class=small><dt>Citam um documento</dt><dd style="--v:10%"><i></i><span>10%</span></dd></div><div class=small><dt>Duvidosa</dt><dd style="--v:5%"><i></i><span>5%</span></dd></div><div class=small><dt>Sem data</dt><dd style="--v:1%"><i></i><span>1%</span></dd></div></dl><figcaption>Quão documentada está a data de fundação de cada município.</figcaption></figure>
       <h2>Quatro mapas em um</h2>
-      <p>Os mesmos municípios podem ser coloridos por século, por altitude, pelo respaldo da data ou pela origem do nome. Essa última visão deixa ver o que havia antes dos espanhóis: 438 municípios ainda têm nome indígena.</p>
+      <p>Os mesmos municípios podem ser coloridos por século, por altitude, pelo respaldo da data ou pela origem do nome. Essa última visão deixa ver o que havia antes dos espanhóis: 443 municípios ainda têm nome indígena.</p>
       <div class="shots"><img src="../assets/shots/csp-1600.webp" width="640" height="360" loading="lazy" alt="O mapa no ano 1600, com 232 municípios, quase todos nos Andes e no Caribe."><img src="../assets/shots/csp-names.webp" width="640" height="360" loading="lazy" alt="O mapa colorido pela origem de cada nome, com hachuras como as dos atlas impressos."><img src="../assets/shots/csp-altitude.webp" width="640" height="360" loading="lazy" alt="O mapa colorido por altitude: as três cordilheiras se destacam em verde-claro."><img src="../assets/shots/csp-tulua.webp" width="640" height="360" loading="lazy" alt="A ficha de Tuluá, de 1639, com a fonte da sua data."></div>
       <h2>Como é feito</h2>
       <p>Os anos vêm da Wikipédia e do Wikidata, e as fronteiras, do geoBoundaries. Uma cadeia de programas baixa tudo, descobre em que município cai cada ponto e compacta 10,6 MB de geografia em menos de 0,6 MB. O site inteiro é uma só página, sem servidor por trás.</p>
