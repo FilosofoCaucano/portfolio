@@ -14,15 +14,16 @@ a = lambda href, text: f'<a href="{href}">{text}</a>'
 CV = {
     "en": {
         "title": "Systems Engineer. Backend, IoT and cloud", "place": "Tuluá, Valle del Cauca, Colombia", "site": (SITE, "Portfolio"),
-        "profile": ("Profile", "Systems Engineer (Universidad del Valle, 2025), registered with COPNIA, the Colombian engineering council. I work where software meets physical infrastructure: today I audit public-lighting networks in the field, with data analysis, GIS tools and technical reports under regulation. My technical focus is backend development in Python, SQL and REST APIs, backed by training in machine learning, generative AI (RAG and vector databases), IoT, LoRaWAN and AWS. I'm building toward a cloud engineering role, and I'm open to remote work with international teams and to relocation."),
+        "profile": ("Profile", "Systems Engineer (Universidad del Valle, 2025), registered with COPNIA, the Colombian engineering council. I work where software meets physical infrastructure: today I maintain and build in-house software on AWS, and I audit public-lighting networks with GIS tools and data analysis. My technical focus is backend development in Python, SQL and REST APIs, backed by training in machine learning, generative AI (RAG and vector databases), IoT, LoRaWAN and AWS. I'm building toward a cloud engineering role, and I'm open to remote work with international teams and to relocation."),
         "work": ("Experience", [
-            ("Systems Engineer, technical oversight", "INTECOAL S.A.S., public-lighting oversight and consulting", "2025 – Present", [
-                "Audit public lighting in several municipalities for compliance with RETILAP, the Colombian lighting regulation, including the Tuluá contract: installation, maintenance and condition of the luminaires.",
-                "Survey and geo-reference electrical assets with GIS tools, in one consolidated inventory for follow-up and audits.",
-                "Write technical oversight reports and verification records for government entities.",
-                "Analyze consumption and network-status data to detect billing and maintenance inconsistencies.",
-                "Provide IT support and systems maintenance for the company, including Microsoft 365 administration."]),
-            ("Technical assistant and software support", "Globalatam", "2024", [
+            ("Information Systems Engineer", "INTECOAL S.A.S., public-lighting oversight", "Jul 2025 – Present", [
+                "Maintain and extend the in-house platform for assets and requests: Next.js, GraphQL and Cognito on AWS Amplify.",
+                "Build a web module for billing and collections, hosted on AWS.",
+                "Survey and geo-reference public-lighting assets with GIS tools, in one consolidated inventory.",
+                "Audit lighting in several municipalities, including Tuluá, for compliance with RETILAP, the Colombian regulation.",
+                "Write oversight reports for government entities and analyze consumption data to detect billing inconsistencies.",
+                "Administer Microsoft 365, cloud backups and the maintenance plan for all equipment."]),
+            ("Technical assistant and software support", "Globalatam", "2024 – 2025", [
                 "Installed, configured and repaired software on automotive diagnostic machinery (wheel aligners, sensors).",
                 "Gathered and documented technical requirements under ISO/IEC/IEEE 29148:2018 and ISO 24641:2023.",
                 "Supported clients directly and built corporate websites, working through remote-access tools."])]),
@@ -47,15 +48,16 @@ CV = {
     },
     "es": {
         "title": "Ingeniero de Sistemas. Backend, IoT y nube", "place": "Tuluá, Valle del Cauca, Colombia", "site": (SITE + "es.html", "Portafolio"),
-        "profile": ("Perfil", "Ingeniero de Sistemas (Universidad del Valle, 2025) con matrícula profesional COPNIA. Trabajo donde el software se encuentra con la infraestructura física: hoy hago interventoría de redes de alumbrado público en campo, con análisis de datos, herramientas SIG e informes técnicos bajo normativa. Mi enfoque técnico es el backend en Python, SQL y APIs REST, con formación en machine learning, IA generativa (RAG y bases de datos vectoriales), IoT, LoRaWAN y AWS. Voy hacia la ingeniería de nube, con disponibilidad para trabajo remoto y para reubicarme."),
+        "profile": ("Perfil", "Ingeniero de Sistemas (Universidad del Valle, 2025) con matrícula profesional COPNIA. Trabajo donde el software se encuentra con la infraestructura física: hoy mantengo y desarrollo software interno en AWS, y hago interventoría de alumbrado público con herramientas SIG y análisis de datos. Mi enfoque técnico es el backend en Python, SQL y APIs REST, con formación en machine learning, IA generativa (RAG y bases de datos vectoriales), IoT, LoRaWAN y AWS. Voy hacia la ingeniería de nube, con disponibilidad para trabajo remoto y para reubicarme."),
         "work": ("Experiencia", [
-            ("Ingeniero de Sistemas, interventoría técnica", "INTECOAL S.A.S., interventoría y consultoría de alumbrado", "2025 – Actualidad", [
-                "Verifico que el alumbrado público de varios municipios cumpla el RETILAP, incluido el contrato de Tuluá: instalación, mantenimiento y estado de las luminarias.",
-                "Levanto y georreferencio la infraestructura eléctrica con herramientas SIG, en un inventario consolidado para seguimiento y auditoría.",
-                "Elaboro informes técnicos de interventoría y actas de verificación para entidades de gobierno.",
-                "Analizo datos de consumo y estado de la red para detectar inconsistencias en facturación y mantenimiento.",
-                "Doy soporte de TI y mantenimiento de sistemas a la empresa, incluida la administración de Microsoft 365."]),
-            ("Asistente técnico y soporte en software", "Globalatam", "2024", [
+            ("Ingeniero de Sistemas de Información", "INTECOAL S.A.S., interventoría de alumbrado", "jul. 2025 – hoy", [
+                "Mantengo y amplío la plataforma interna de inventario y PQRS: Next.js, GraphQL y Cognito sobre AWS Amplify.",
+                "Desarrollo un módulo web de facturación y recaudo, alojado en AWS.",
+                "Levanto y georreferencio la infraestructura eléctrica con herramientas SIG, en un inventario consolidado.",
+                "Verifico que el alumbrado de varios municipios, incluido el contrato de Tuluá, cumpla el RETILAP.",
+                "Elaboro informes para entidades de gobierno y busco inconsistencias en los datos de consumo y facturación.",
+                "Administro Microsoft 365, los respaldos en la nube y el plan de mantenimiento de los equipos."]),
+            ("Asistente técnico y soporte en software", "Globalatam", "2024 – 2025", [
                 "Instalé, configuré y reparé software en maquinaria automotriz de diagnóstico (alineadoras, sensores).",
                 "Levanté requerimientos técnicos y documenté bajo ISO/IEC/IEEE 29148:2018 e ISO 24641:2023.",
                 "Atendí clientes directamente e hice sitios web corporativos, con herramientas de acceso remoto."])]),
