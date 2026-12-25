@@ -1,6 +1,7 @@
 // One diorama per project. Each one says what the project does without a word.
-import { C } from './kit.js';
-import { tile, tree, pine, bush, cane, rock, cloud, truck, chiva, car, person, house, saman, waxPalm, lambda } from './models.js';
+import { C, THREE } from './kit.js';
+import { CELLS } from './colombia.js';
+import { tile, tree, pine, bush, cane, rock, cloud, truck, chiva, car, person, house, church, saman, waxPalm, lambda } from './models.js';
 const PI = Math.PI;
 // Smooth line through a list of points.
 export function curve(P, n) { const o = []; for (let s = 0; s <= n; s++) { const t = s / n * (P.length - 1), i = Math.min(P.length - 2, Math.floor(t)), u = t - i, g = j => P[Math.max(0, Math.min(P.length - 1, j))], [a, b, c, d] = [g(i - 1), g(i), g(i + 1), g(i + 2)]; o.push([0, 1, 2].map(w => .5 * (2 * b[w] + (c[w] - a[w]) * u + (2 * a[w] - 5 * b[w] + 4 * c[w] - d[w]) * u * u + (3 * b[w] - a[w] - 3 * c[w] + d[w]) * u * u * u))); } return o; }
@@ -81,6 +82,28 @@ export const dioramas = {
     k.glow(q => { q.ico(0, 9.1, 0, 1.15, C.gold, { d: 1, rough: 0 }); for (let i = 0; i < 12; i++) { const a = i / 12 * PI * 2; q.rot(Math.sin(a) * 1.85, 9.1, 0, 0, 0, 0, z => z.at(0, Math.cos(a) * 1.85, 0, 0, y => y.rot(0, 0, 0, 0, 0, -a, w => w.box(0, -.25, 0, .16, .5, .16, 0xF6CF63)))); } for (let i = 0; i < 6; i++) q.box(0, 5.55 + i * .37, 0, .09, .18, .09, 0xF6CF63); });
     k.at(2.2, .3, 1.9, .5, 1.25, q => person(q, { ruana: C.red })); k.at(-1.6, .3, 2.3, .2, 1.2, q => person(q, { ruana: C.teal, hat: C.gold }));
     for (const [x, z] of [[-4.2, -4.2], [4.2, -4.2], [-4.2, 4.2], [4.3, 4.3]]) k.at(x, 0, z, 0, .8, tree);
+  } },
+
+  'colombia-se-puebla': { bg: 0x6B1F1F, scene(k) {
+    // One colour per century, the same ones as in the atlas. The last one is for places with no date.
+    const ages = [0x24498F, 0x6D3F86, 0xA8303A, C.teja, C.gold, 0xF2D377, 0xA39B8B], dark = new THREE.Color(), S = .46, R = .33 * S, hex = [0, 1, 2, 3, 4, 5].map(i => [Math.sin(i * PI / 3) * R, Math.cos(i * PI / 3) * R]);
+    tile(k, { top: C.near, side: C.mid }); k.rot(0, 0, 0, 0, PI / 4, 0, g => {
+      g.cyl(0, 0, 1.2, 4.6, 4.6, .1, 14, C.bone3, C.bone2);
+      // The map leans back as much as the camera looks down, so the country is seen without distortion.
+      for (const x of [-1.5, 1.5]) g.bar([x, 6.2, -4.6], [x * .8, 0, -5.9], .1, C.wood3);
+      g.rot(0, .45, -1.1, -PI / 6, 0, 0, b => {
+        b.box(0, 0, -.2, 7.3, 8.7, .3, C.wood, C.wood2); b.box(0, -.12, .1, 7.7, .26, .75, C.wood2); b.box(0, .3, 0, 6.7, 8.15, .12, C.bone, C.bone);
+        for (const x of [-3.12, 3.12]) b.box(x, .5, .05, .06, 7.75, .05, 0x6B1F1F); for (const y of [.5, 8.19]) b.box(0, y, .05, 6.3, .06, .05, 0x6B1F1F);
+        for (const [row, first, cells] of CELLS) for (let i = 0; i < cells.length; i += 2) {
+          if (cells[i] === '.') continue; const x = (first + i / 2 + (row & 1) * .5) * Math.sqrt(3) * R + .1, y = 4.42 + row * 1.5 * R, up = .1 + cells[i + 1] * .075, c = new THREE.Color(ages[cells[i]]).multiplyScalar(.95 + k.r() * .1);
+          b.slab(hex.map(([a, d]) => [x + a, y + d]), .06 + up / 2, up, c, dark.copy(c).multiplyScalar(.72).clone());
+        }
+      });
+      // How many towns were founded in each century.
+      [213, 143, 235, 294, 223].forEach((n, i) => g.box(-2 + i, .1, 3.5, .8, n / 294 * 2.1, .8, ages[i]));
+      g.at(-5.15, 0, .15, .3, .44, church); g.at(5.05, 0, .1, -.3, .66, q => house(q, { c: 1, w: 2.4 })); g.at(6.3, 0, -.1, 0, .42, q => waxPalm(q, 9)); g.at(-4.2, 0, -2.2, 0, .7, tree); g.at(4.3, 0, -2.1, 0, .7, tree);
+      g.at(3.6, .1, 1.7, -.5, 1.3, q => person(q, { ruana: C.teal })); g.at(-3.4, .1, 2, .5, 1.2, q => person(q, { ruana: C.red, hat: C.gold }));
+    });
   } },
 
   'camiones-del-sur': { bg: C.teal, scene(k) {
