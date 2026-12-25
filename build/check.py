@@ -80,6 +80,12 @@ for name, p in pages.items():
             check(frag in pages[inner].ids, f"{name}: there is no #{frag} in {inner}")
 
 
+# The models that turn come from world.js, which is built from world/.
+world = (ROOT / "assets/world.js").read_text(encoding="utf-8")
+for x in PROJECTS:
+    check(re.search(rf"""["']?{x['id']}["']?:\{{bg:""", world), f"{x['id']}: its model is not in assets/world.js, build it again (see README)")
+
+
 # 4. Contrast of text on every colour, also on the lightest and darkest facet (WCAG AA: 4.5).
 def lum(c):
     v = [x / 255 / 12.92 if x / 255 <= .03928 else ((x / 255 + .055) / 1.055) ** 2.4 for x in c]
