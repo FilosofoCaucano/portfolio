@@ -46,7 +46,7 @@
         <p class="back"><a href="../index.html#projects">All projects</a></p>
         <h1>Camiones del sur</h1>
         <p class="lede">A road-transport game: take a job, load up, deliver on time and improve the truck.</p>
-        <p class="actions"><a class="btn sun" href="https://github.com/FilosofoCaucano/camiones-del-sur">Code on GitHub</a></p>
+        <p class="actions"><a class="btn sun" href="https://github.com/FilosofoCaucano/camiones-del-sur/releases/latest/download/CamionesDelSur.exe">Download for Windows</a><a class="btn sky" href="https://github.com/FilosofoCaucano/camiones-del-sur">Code on GitHub</a></p>
       </div>
       <div class="turn" data-model="camiones-del-sur">
         <img src="../assets/dioramas/camiones-del-sur.webp" srcset="../assets/dioramas/camiones-del-sur-480.webp 480w, ../assets/dioramas/camiones-del-sur.webp 960w" sizes="(max-width: 860px) 86vw, 560px" width="960" height="960" alt="Model: a white truck with colourful boxes on a highway between two cities, with a map pin over one of them." fetchpriority=high>
@@ -55,14 +55,16 @@
     </div>
   </div>
   <main id="story" class="wrap story">
-    <dl class="facts"><dt>Status</dt><dd>Playable, in Spanish</dd><dt>Year</dt><dd>2026</dd><dt>Made with</dt><dd>Python, ursina, Panda3D</dd></dl>
+    <dl class="facts"><dt>Status</dt><dd>Version 1.0 for Windows, in Spanish</dd><dt>Year</dt><dd>2026</dd><dt>Made with</dt><dd>Python, ursina, Panda3D</dd></dl>
     <article>
       <h2>The game</h2>
       <p>You accept a job, drive to the city where the cargo is, load it and take it where it&#x27;s going. Arriving early pays more. Arriving late, or with the truck in pieces, pays less. Fuel use goes up with speed, weight and driving off the road.</p>
-      <figure class="shot"><img src="../assets/img/camiones-del-sur.webp" width="880" height="495" loading="lazy" alt="A white truck leaving Bogotá with a delivery for Barranquilla, seen from behind."></figure>
+      <figure class="shot"><img src="../assets/img/camiones-del-sur.webp" width="880" height="495" loading="lazy" alt="A white truck, seen from behind, drives into Bogotá with a delivery. A column of light marks the square."></figure>
       <h2>Rules apart from graphics</h2>
       <p>The rules of the game (money, fuel, wear, jobs, collisions) live in a layer that knows nothing about graphics. That&#x27;s why a test can simulate a whole trip in milliseconds without opening a window.</p>
       <p>Cities, cargo and upgrades are JSON files. Adding a city means writing its position and connecting it to the road network. It then shows up in the world, on the minimap and in the jobs, with no code to touch.</p>
+      <h2>From 27 seconds to one</h2>
+      <p>The first version placed every tree and every window as a separate piece, and the country took 27 seconds to appear. Now the code writes it all as a few big meshes. The country is ready in about a second, and on the same laptop the game went from 48 to 65 frames per second.</p>
       <h2>The bug that turned everything white</h2>
       <p>A new version of the graphics library started to expect colours from 0 to 1 instead of 0 to 255, and gave no warning. The old form was used in 35 places, so the whole game looked washed out without a single error message. The version is now pinned and the reason is written down.</p>
     </article>
