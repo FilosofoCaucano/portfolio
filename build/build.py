@@ -170,6 +170,8 @@ def block(b, lang):
     if kind == "img":
         cap = f"<figcaption>{p(b[3])}</figcaption>" if b[3] else ""
         return f'<figure class="shot"><img src="../assets/img/{b[1]}" width="880" height="{SIZES[b[1]]}" loading="lazy" alt="{p(b[2])}">{cap}</figure>'
+    if kind == "video":
+        return f'<figure class="shot"><video controls preload="none" playsinline width="960" height="540" poster="../assets/shots/{b[2]}" src="{b[1]}" aria-label="{p(b[3])}"></video><figcaption>{p(b[4])}</figcaption></figure>'
     if kind == "shots":
         return '<div class="shots">' + "".join(f'<img src="../assets/shots/{f}" width="640" height="360" loading="lazy" alt="{p(a)}">' for f, a in b[1]) + "</div>"
     if kind == "figures":
