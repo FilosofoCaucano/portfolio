@@ -50,7 +50,7 @@ CV = {
         "title": "Ingeniero de Sistemas. Backend, IoT y nube", "place": "Tuluá, Valle del Cauca, Colombia", "site": (SITE + "es.html", "Portafolio"),
         "profile": ("Perfil", "Ingeniero de Sistemas (Universidad del Valle, 2025) con matrícula profesional COPNIA. Trabajo donde el software se encuentra con la infraestructura física: hoy mantengo y desarrollo software interno en AWS, y hago interventoría de alumbrado público con herramientas SIG y análisis de datos. Mi enfoque técnico es el backend en Python, SQL y APIs REST, con formación en machine learning, IA generativa (RAG y bases de datos vectoriales), IoT, LoRaWAN y AWS. Voy hacia la ingeniería de nube, con disponibilidad para trabajo remoto y para reubicarme."),
         "work": ("Experiencia", [
-            ("Ingeniero de Sistemas de Información", "INTECOAL S.A.S., interventoría de alumbrado", "jul. 2025 – Actualidad", [
+            ("Ingeniero de Sistemas de Información", "INTECOAL S.A.S., interventoría de alumbrado", "jul. 2025 – hoy", [
                 "Mantengo y amplío la plataforma interna de inventario y PQRS: Next.js, GraphQL y Cognito sobre AWS Amplify.",
                 "Desarrollo un módulo web de facturación y recaudo, alojado en AWS.",
                 "Levanto y georreferencio la infraestructura eléctrica con herramientas SIG, en un inventario consolidado.",
