@@ -27,6 +27,14 @@ def url(lang, project=None):
     return HOMEPAGE[lang] if project is None else f"{FOLDER[lang]}/{project['slug'][lang]}.html"
 
 
+# These pages choose their language with ?lang=, so each version of the site opens them in its own.
+SPEAK = ("https://colombiasepuebla.com/", "https://filosofocaucano.github.io/cenit/", "https://filosofocaucano.github.io/music-machine-learning-frontend/")
+
+
+def spoken(address, lang):
+    return f"{address}?lang={LANGS[lang][:2]}" if address in SPEAK else address
+
+
 def head(lang, title, desc, project=None, image="assets/og.jpg", image_alt=""):
     up = "../" if project else ""
     full = lambda i: f"{SITE}/" + ("" if project is None and i == 0 else url(i, project))
@@ -99,7 +107,7 @@ def home(lang):
             <h3><a href="{url(lang, x)}">{p(x['name'])}</a></h3>
             <p class="line">{p(x['line'])}</p>
             <p class="meta">{p(x['status'])}<br>{e(x['stack'])}</p>
-            <p class="actions">{link(url(lang, x), UI['story'][lang], 'btn')}{link(x['links'][0][0], x['links'][0][1][lang], 'plain')}</p>
+            <p class="actions">{link(url(lang, x), UI['story'][lang], 'btn')}{link(spoken(x['links'][0][0], lang), x['links'][0][1][lang], 'plain')}</p>
           </div>
         </li>""" for x in PROJECTS)
     more = "".join(f"""
@@ -200,7 +208,7 @@ def story(lang, i):
         <p class="back"><a href="../{HOMEPAGE[lang]}#projects">{t('all')}</a></p>
         <h1>{p(x['name'])}</h1>
         <p class="lede">{p(x['line'])}</p>
-        <p class="actions">{"".join(link(h, s[lang], 'btn sun' if j == 0 else 'btn sky') for j, (h, s) in enumerate(x['links']))}</p>
+        <p class="actions">{"".join(link(spoken(h, lang), s[lang], 'btn sun' if j == 0 else 'btn sky') for j, (h, s) in enumerate(x['links']))}</p>
       </div>
       <div class="turn" data-model="{x['id']}">
         {model(x['id'], x['alt'][lang], '../', 560, lazy=False)}

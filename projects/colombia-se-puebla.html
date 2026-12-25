@@ -48,7 +48,7 @@
         <p class="back"><a href="../index.html#projects">All projects</a></p>
         <h1>Colombia se puebla</h1>
         <p class="lede">A map where the 1,122 municipalities of Colombia light up in the year each one was founded.</p>
-        <p class="actions"><a class="btn sun" href="https://colombiasepuebla.com/">Open the map</a><a class="btn sky" href="https://colombiasepuebla.com/municipios.csv">Download the data</a></p>
+        <p class="actions"><a class="btn sun" href="https://colombiasepuebla.com/?lang=en">Open the map</a><a class="btn sky" href="https://colombiasepuebla.com/municipios.csv">Download the data</a></p>
       </div>
       <div class="turn" data-model="colombia-se-puebla">
         <img src="../assets/dioramas/colombia-se-puebla.webp" srcset="../assets/dioramas/colombia-se-puebla-480.webp 480w, ../assets/dioramas/colombia-se-puebla.webp 960w" sizes="(max-width: 860px) 86vw, 560px" width="960" height="960" alt="Model: a big map of Colombia made of coloured hexagons stands in a village square, with a column for each century in front of it." fetchpriority=high>
@@ -57,7 +57,7 @@
     </div>
   </div>
   <main id="story" class="wrap story">
-    <dl class="facts"><dt>Status</dt><dd>Live at colombiasepuebla.com, in Spanish</dd><dt>Year</dt><dd>2026</dd><dt>Made with</dt><dd>JavaScript, Canvas, GeoJSON, Wikidata (SPARQL), Node.js, Cloudflare</dd></dl>
+    <dl class="facts"><dt>Status</dt><dd>Live at colombiasepuebla.com, in three languages</dd><dt>Year</dt><dd>2026</dd><dt>Made with</dt><dd>JavaScript, Canvas, GeoJSON, Wikidata (SPARQL), Node.js, Cloudflare</dd></dl>
     <article>
       <h2>A country that lights up</h2>
       <p>Press play and the years start to run from 1507 to 2019. Each municipality lights up when its year comes: first the ports of the Caribbean and the cold highlands, then the coffee slopes, and at the end the plains and the jungle.</p>
@@ -66,7 +66,7 @@
       <p>Click a town and it says where its year came from: the exact words of the source, the reference it cites and a link to check it. Bojacá says it was founded in 1507, thirty years before the Spanish reached that plain, so the map marks the date as doubtful instead of repeating it.</p>
       <figure class="bars"><dl><div class=best><dt>Exact date, no document</dt><dd style="--v:85%"><span>85%</span></dd></div><div class=small><dt>A document is cited</dt><dd style="--v:10%"><i></i><span>10%</span></dd></div><div class=small><dt>Doubtful</dt><dd style="--v:5%"><i></i><span>5%</span></dd></div><div class=small><dt>No date</dt><dd style="--v:1%"><i></i><span>1%</span></dd></div></dl><figcaption>How well documented the founding date of each municipality is.</figcaption></figure>
       <h2>Four maps in one</h2>
-      <p>The same towns can be coloured by century, by altitude, by the proof behind the date or by where the name comes from. That last view shows what was there before the Spanish: 438 municipalities still have an indigenous name.</p>
+      <p>The same towns can be coloured by century, by altitude, by the proof behind the date or by where the name comes from. That last view shows what was there before the Spanish: 443 municipalities still have an indigenous name.</p>
       <div class="shots"><img src="../assets/shots/csp-1600.webp" width="640" height="360" loading="lazy" alt="The map in the year 1600, with 232 municipalities, almost all along the Andes and the Caribbean."><img src="../assets/shots/csp-names.webp" width="640" height="360" loading="lazy" alt="The map coloured by the origin of each name, with hatching as in printed atlases."><img src="../assets/shots/csp-altitude.webp" width="640" height="360" loading="lazy" alt="The map coloured by altitude: the three mountain ranges stand out in light green."><img src="../assets/shots/csp-tulua.webp" width="640" height="360" loading="lazy" alt="The card of Tuluá, founded in 1639, with the source of its date."></div>
       <h2>How it&#x27;s made</h2>
       <p>The years come from Wikipedia and Wikidata, and the borders from geoBoundaries. A chain of scripts downloads them, finds which municipality each point falls in, and packs 10.6 MB of geography into less than 0.6 MB. The whole site is a single page with no server behind it.</p>

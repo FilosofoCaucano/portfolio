@@ -48,7 +48,7 @@
         <p class="back"><a href="../es.html#projects">Todos los proyectos</a></p>
         <h1>Colombia se puebla</h1>
         <p class="lede">Un mapa donde los 1.122 municipios de Colombia se encienden en el año en que los fundaron.</p>
-        <p class="actions"><a class="btn sun" href="https://colombiasepuebla.com/">Abrir el mapa</a><a class="btn sky" href="https://colombiasepuebla.com/municipios.csv">Descargar los datos</a></p>
+        <p class="actions"><a class="btn sun" href="https://colombiasepuebla.com/?lang=es">Abrir el mapa</a><a class="btn sky" href="https://colombiasepuebla.com/municipios.csv">Descargar los datos</a></p>
       </div>
       <div class="turn" data-model="colombia-se-puebla">
         <img src="../assets/dioramas/colombia-se-puebla.webp" srcset="../assets/dioramas/colombia-se-puebla-480.webp 480w, ../assets/dioramas/colombia-se-puebla.webp 960w" sizes="(max-width: 860px) 86vw, 560px" width="960" height="960" alt="Maqueta: un mapa grande de Colombia, hecho de hexágonos de colores, en la plaza de un pueblo, con una columna por siglo al frente." fetchpriority=high>
@@ -57,7 +57,7 @@
     </div>
   </div>
   <main id="story" class="wrap story">
-    <dl class="facts"><dt>Estado</dt><dd>En línea en colombiasepuebla.com</dd><dt>Año</dt><dd>2026</dd><dt>Hecho con</dt><dd>JavaScript, Canvas, GeoJSON, Wikidata (SPARQL), Node.js, Cloudflare</dd></dl>
+    <dl class="facts"><dt>Estado</dt><dd>En línea en colombiasepuebla.com, en tres idiomas</dd><dt>Año</dt><dd>2026</dd><dt>Hecho con</dt><dd>JavaScript, Canvas, GeoJSON, Wikidata (SPARQL), Node.js, Cloudflare</dd></dl>
     <article>
       <h2>Un país que se enciende</h2>
       <p>Dale a reproducir y los años corren de 1507 a 2019. Cada municipio se enciende cuando llega su año: primero los puertos del Caribe y el altiplano frío, después las laderas del café, y al final el llano y la selva.</p>
@@ -66,7 +66,7 @@
       <p>Haz clic en un municipio y te dice de dónde salió su año: las palabras exactas de la fuente, la referencia que cita y un enlace para comprobarla. Bojacá dice que lo fundaron en 1507, treinta años antes de que los españoles llegaran a esa sabana. Por eso el mapa marca la fecha como dudosa en vez de repetirla.</p>
       <figure class="bars"><dl><div class=best><dt>Fecha exacta, sin documento</dt><dd style="--v:85%"><span>85 %</span></dd></div><div class=small><dt>Citan un documento</dt><dd style="--v:10%"><i></i><span>10 %</span></dd></div><div class=small><dt>Dudosa</dt><dd style="--v:5%"><i></i><span>5 %</span></dd></div><div class=small><dt>Sin fecha</dt><dd style="--v:1%"><i></i><span>1 %</span></dd></div></dl><figcaption>Qué tan documentada está la fecha de fundación de cada municipio.</figcaption></figure>
       <h2>Cuatro mapas en uno</h2>
-      <p>Los mismos municipios se pueden pintar por siglo, por altura, por el respaldo de la fecha o por el origen del nombre. Esa última vista deja ver lo que había antes de los españoles: 438 municipios todavía tienen nombre indígena.</p>
+      <p>Los mismos municipios se pueden pintar por siglo, por altura, por el respaldo de la fecha o por el origen del nombre. Esa última vista deja ver lo que había antes de los españoles: 443 municipios todavía tienen nombre indígena.</p>
       <div class="shots"><img src="../assets/shots/csp-1600.webp" width="640" height="360" loading="lazy" alt="El mapa en el año 1600, con 232 municipios, casi todos en los Andes y el Caribe."><img src="../assets/shots/csp-names.webp" width="640" height="360" loading="lazy" alt="El mapa pintado por el origen de cada nombre, con tramas como las de los atlas impresos."><img src="../assets/shots/csp-altitude.webp" width="640" height="360" loading="lazy" alt="El mapa pintado por altura: las tres cordilleras se ven en verde claro."><img src="../assets/shots/csp-tulua.webp" width="640" height="360" loading="lazy" alt="La ficha de Tuluá, de 1639, con la fuente de su fecha."></div>
       <h2>Cómo está hecho</h2>
       <p>Los años salen de Wikipedia y Wikidata, y las fronteras, de geoBoundaries. Una cadena de programas los descarga, busca en qué municipio cae cada punto y empaca 10,6 MB de geografía en menos de 0,6 MB. Todo el sitio es una sola página, sin servidor detrás.</p>
