@@ -179,7 +179,7 @@ def block(b, lang):
         return '<dl class="figures">' + "".join(f"<div><dt>{p(t)}</dt><dd>{num(n)}</dd></div>" for n, t in b[1]) + "</dl>"
     if kind == "bars":
         pct = "%" if lang == 0 else " %"
-        return '<figure class="bars"><dl>' + "".join(f'<div{" class=best" if i == 0 else ""}><dt>{p(t)}</dt><dd style="--v:{v}%"><span>{v}{pct}</span></dd></div>' for i, (t, v) in enumerate(b[1])) + f"</dl><figcaption>{p(b[2])}</figcaption></figure>"
+        return '<figure class="bars"><dl>' + "".join(f'<div{" class=best" if i == 0 else " class=small" if v < 15 else ""}><dt>{p(t)}</dt><dd style="--v:{v}%">{"<i></i>" if v < 15 else ""}<span>{v}{pct}</span></dd></div>' for i, (t, v) in enumerate(b[1])) + f"</dl><figcaption>{p(b[2])}</figcaption></figure>"
     if kind == "steps":
         return '<figure class="steps"><ol>' + "".join(f"<li><code>{e(c)}</code><span>{e(r)}</span></li>" for c, r in b[1]) + f"</ol><figcaption>{p(b[2])}</figcaption></figure>"
     raise ValueError(kind)

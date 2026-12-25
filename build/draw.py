@@ -37,7 +37,7 @@ COVERS = [(x["id"], x["name"][0], x["line"][0], x["stack"], x["bg"], x["ink"]) f
     ("weather-image-classifier", "Weather image classifier", "Names the weather in a photo, from rain to rainbow, in 11 classes.", "TensorFlow, MobileNetV2, Flask, React", "#8FBDF2", "dark"),
     ("customer-loyalty-desktop", "Customer loyalty desktop", "Knows which customers come back, and gives them their discount.", "Python, PyQt5, SQLite, openpyxl", "#173A96", "light"),
     ("music-machine-learning-frontend", "Andean instrument recognition: web app", "Upload a recording and see which instrument is playing.", "React", "#A9431F", "light"),
-    ("portfolio", "Portfolio", "A low-poly valley drawn with code, with a road that joins eight projects.", "HTML, CSS, Three.js, Python", "#1747D6", "light"),
+    ("portfolio", "Portfolio", "A low-poly valley drawn with code, with a road that joins nine projects.", "HTML, CSS, Three.js, Python", "#1747D6", "light"),
 ]
 
 server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=ROOT))

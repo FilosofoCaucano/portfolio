@@ -4,9 +4,9 @@
 
 My personal site, in English and Spanish: **[open it](https://main.dvp96gnnlun1.amplifyapp.com)**.
 
-The home page is a map. A road leaves a village of Valle del Cauca and joins eight projects, each with a model that shows what it does. By night the windows light up. Every project has its own page, and there you can turn the model.
+The home page is a map. A road leaves a village of Valle del Cauca and joins nine projects, each with a model that shows what it does. By night the windows light up. Every project has its own page, and there you can turn the model.
 
-> **En español:** mi sitio personal, en inglés y español. El inicio es un mapa: una carretera sale de un pueblo del Valle del Cauca y une ocho proyectos, cada uno con su maqueta. Todos los textos están en `build/content.py`, en los dos idiomas.
+> **En español:** mi sitio personal, en inglés y español. El inicio es un mapa: una carretera sale de un pueblo del Valle del Cauca y une nueve proyectos, cada uno con su maqueta. Todos los textos están en `build/content.py`, en los dos idiomas.
 
 ## How it's made
 
