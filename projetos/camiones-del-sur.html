@@ -57,7 +57,7 @@
     </div>
   </div>
   <main id="story" class="wrap story">
-    <dl class="facts"><dt>Situação</dt><dd>Versão 1.1 para Windows, em três idiomas</dd><dt>Ano</dt><dd>2026</dd><dt>Feito com</dt><dd>Python, ursina, Panda3D</dd></dl>
+    <dl class="facts"><dt>Situação</dt><dd>Versão 1.2 para Windows, em três idiomas</dd><dt>Ano</dt><dd>2026</dd><dt>Feito com</dt><dd>Python, ursina, Panda3D</dd></dl>
     <article>
       <h2>O jogo</h2>
       <p>Você aceita um frete, dirige até a cidade onde está a mercadoria, carrega e a leva ao destino. Chegar cedo paga mais. Chegar tarde, ou com o caminhão destruído, paga menos. O consumo sobe com a velocidade, com o peso e quando você sai da estrada.</p>
@@ -65,6 +65,8 @@
       <h2>As regras separadas dos gráficos</h2>
       <p>As regras do jogo (dinheiro, combustível, desgaste, fretes, colisões) vivem numa camada que não sabe nada de gráficos. Por isso um teste pode simular uma viagem inteira em milissegundos, sem abrir uma janela.</p>
       <p>As cidades, a carga e as melhorias são arquivos JSON. Acrescentar uma cidade é escrever a sua posição e ligá-la à rede de estradas. Com isso ela aparece no mundo, no minimapa e nos fretes, sem mexer no código.</p>
+      <h2>Um motorista que aprendeu sozinho</h2>
+      <p>Com a tecla I, quem dirige é uma rede neural de 306 pesos. Primeiro ela imitou um motorista feito de regras e depois melhorou por neuroevolução, em estradas inventadas: a cada geração dirigem 48 redes, e as melhores dão forma à seguinte. Os mapas do jogo ficaram para o exame. Ela entregou 119 de 120 fretes; o motorista com quem aprendeu, 97.</p>
       <h2>De 27 segundos para um</h2>
       <p>A primeira versão punha cada árvore e cada janela como uma peça solta, e o país demorava 27 segundos para aparecer. Agora o código escreve tudo em umas poucas malhas grandes. O país fica pronto em mais ou menos um segundo, e no mesmo notebook o jogo passou de 48 para 65 quadros por segundo.</p>
       <h2>O erro que deixou tudo branco</h2>

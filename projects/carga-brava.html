@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Carga Brava · Willian David Correa</title>
-  <meta name="description" content="A truck game across Valle del Cauca, from the coffee mountains to the Pacific port.">
+  <meta name="description" content="A truck game across western Colombia, from the Pacific port to the coffee mountains.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#1747D6">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Willian David Correa">
   <meta property="og:title" content="Carga Brava · Willian David Correa">
-  <meta property="og:description" content="A truck game across Valle del Cauca, from the coffee mountains to the Pacific port.">
+  <meta property="og:description" content="A truck game across western Colombia, from the Pacific port to the coffee mountains.">
   <meta property="og:url" content="https://main.dvp96gnnlun1.amplifyapp.com/projects/carga-brava.html">
   <meta property="og:image" content="https://main.dvp96gnnlun1.amplifyapp.com/assets/covers/carga-brava.jpg">
   <meta property="og:image:alt" content="Model: a red truck loaded with sacks climbs a winding road between coffee plants, wax palms and a small house.">
@@ -47,7 +47,7 @@
       <div>
         <p class="back"><a href="../index.html#projects">All projects</a></p>
         <h1>Carga Brava</h1>
-        <p class="lede">A truck game across Valle del Cauca, from the coffee mountains to the Pacific port.</p>
+        <p class="lede">A truck game across western Colombia, from the Pacific port to the coffee mountains.</p>
         <p class="actions"><a class="btn sun" href="https://filosofocaucano.github.io/carga-brava/">Play in the browser</a><a class="btn sky" href="https://github.com/FilosofoCaucano/carga-brava/releases">Download for Android</a><a class="btn sky" href="https://github.com/FilosofoCaucano/carga-brava">Code on GitHub</a></p>
       </div>
       <div class="turn" data-model="carga-brava">
@@ -57,15 +57,16 @@
     </div>
   </div>
   <main id="story" class="wrap story">
-    <dl class="facts"><dt>Status</dt><dd>Version 0.3, playable, in three languages</dd><dt>Year</dt><dd>2026</dd><dt>Made with</dt><dd>Godot 4.7, GDScript, GitHub Actions</dd></dl>
+    <dl class="facts"><dt>Status</dt><dd>Version 0.4, playable, in three languages</dd><dt>Year</dt><dd>2026</dd><dt>Made with</dt><dd>Godot 4.7, GDScript, GitHub Actions</dd></dl>
     <article>
       <h2>The game</h2>
       <p>You pick up a trip in Tuluá, Bugalagrande or Sevilla, choose which road to climb and try to arrive with everything you loaded. The gentle road is long. La Pared has a 19% grade. Quiebrapatas is unpaved, reaches 30%, and only the small truck can climb it loaded.</p>
       <p>You can also cross the Cauca river and drive to the sea: vineyards, cloud forest, Lake Calima and the long way down to the port of Buenaventura.</p>
+      <p>The map is divided into regions by difficulty. The green one, where you start, covers Valle del Cauca and Quindío and ends at the La Línea tunnel. The yellow one has Pereira, Santa Rosa, Chinchiná and Manizales: longer climbs and better pay. It opens with four deliveries and a toll. Only one region is in memory at a time, so a bigger map doesn&#x27;t slow the game down.</p>
       <p>Every town has its square and its church, balconies with flowers, and street lamps that come on at dusk. You start with the small truck and buy the other two with what you earn. Any of them can be painted like a chiva, the decorated country bus of Colombia.</p>
       <figure class="shot"><video controls preload="none" playsinline width="960" height="540" poster="../assets/shots/cb-trailer.webp" src="https://filosofocaucano.github.io/carga-brava/trailer.mp4" aria-label="Carga Brava trailer"></video><figcaption>The trailer: 43 seconds, with music from the game.</figcaption></figure>
       <figure class="shot"><a class="zoom" href="../assets/img/carga-brava.webp" title="Enlarge"><img src="../assets/img/carga-brava.webp" width="880" height="495" loading="lazy" alt="A loaded truck climbing a steep mountain road between coffee plants, with the game controls on screen."></a></figure>
-      <dl class="figures"><div><dt>roads</dt><dd>36</dd></div><div><dt>towns</dt><dd>6</dd></div><div><dt>trucks</dt><dd>3</dd></div><div><dt>automatic checks</dt><dd>6,000+</dd></div></dl>
+      <dl class="figures"><div><dt>roads</dt><dd>69</dd></div><div><dt>towns</dt><dd>14</dd></div><div><dt>trucks</dt><dd>3</dd></div><div><dt>automatic checks</dt><dd>11,000+</dd></div></dl>
       <h2>How it&#x27;s made</h2>
       <p>The mountains, the towns and the trucks are built by code: there isn&#x27;t a single 3D model file. The sound is synthesised too, and so are the three songs on the radio: a cumbia, a bambuco and a currulao written note by note in Python.</p>
       <p>The driving physics are the game&#x27;s own and run 90 times per second: gears, grip that changes with the surface and the rain, brakes and engines that overheat, rollovers, and a trailer that jackknifes in reverse.</p>
