@@ -28,7 +28,7 @@ def url(lang, project=None):
 
 
 # These pages choose their language with ?lang=, so each version of the site opens them in its own.
-SPEAK = ("https://colombiasepuebla.com/", "https://filosofocaucano.github.io/cenit/", "https://filosofocaucano.github.io/music-machine-learning-frontend/")
+SPEAK = ("https://filosofocaucano.github.io/creciente/", "https://colombiasepuebla.com/", "https://filosofocaucano.github.io/cenit/", "https://filosofocaucano.github.io/music-machine-learning-frontend/")
 
 
 def spoken(address, lang):
@@ -168,6 +168,7 @@ def home(lang):
 
 def block(b, lang):
     kind, p = b[0], lambda pair: e(pair[lang])
+    pic = lambda f: f if isinstance(f, str) else f[lang]
     if kind == "h":
         return f"<h2>{p(b[1])}</h2>"
     if kind == "p":
@@ -178,11 +179,11 @@ def block(b, lang):
         return f'<figure class="code"><pre tabindex="0" role="region" aria-label="{p(b[2])}"><code>{e(b[1])}</code></pre><figcaption>{p(b[2])}</figcaption></figure>'
     if kind == "img":
         cap = f"<figcaption>{p(b[3])}</figcaption>" if b[3] else ""
-        return f'<figure class="shot"><img src="../assets/img/{b[1]}" width="880" height="{SIZES[b[1]]}" loading="lazy" alt="{p(b[2])}">{cap}</figure>'
+        return f'<figure class="shot"><img src="../assets/img/{pic(b[1])}" width="880" height="{SIZES[pic(b[1])]}" loading="lazy" alt="{p(b[2])}">{cap}</figure>'
     if kind == "video":
         return f'<figure class="shot"><video controls preload="none" playsinline width="960" height="540" poster="../assets/shots/{b[2]}" src="{b[1]}" aria-label="{p(b[3])}"></video><figcaption>{p(b[4])}</figcaption></figure>'
     if kind == "shots":
-        return '<div class="shots">' + "".join(f'<img src="../assets/shots/{f}" width="640" height="360" loading="lazy" alt="{p(a)}">' for f, a in b[1]) + "</div>"
+        return '<div class="shots">' + "".join(f'<img src="../assets/shots/{pic(f)}" width="640" height="360" loading="lazy" alt="{p(a)}">' for f, a in b[1]) + "</div>"
     if kind == "figures":
         num = lambda n: n if lang == 0 else n.replace(",", ".")
         return '<dl class="figures">' + "".join(f"<div><dt>{p(t)}</dt><dd>{num(n)}</dd></div>" for n, t in b[1]) + "</dl>"

@@ -27,8 +27,8 @@ UI = {
 HOME = {
     "title": ("Willian David Correa, systems engineer: AWS cloud, IoT and Python", "Willian David Correa, ingeniería de sistemas: nube AWS, IoT y Python", "Willian David Correa, engenharia de sistemas: nuvem AWS, IoT e Python"),
     "desc": (
-        "Portfolio of Willian David Correa, a systems engineer from Valle del Cauca, Colombia, working toward AWS cloud engineering. Nine projects in IoT, machine learning, maps, web and games.",
-        "Portafolio de Willian David Correa, del Valle del Cauca, Colombia, camino a la ingeniería de nube con AWS. Nueve proyectos de IoT, machine learning, mapas, web y juegos.", "Portfólio de Willian David Correa, do Valle del Cauca, Colômbia, a caminho da engenharia de nuvem com AWS. Nove projetos de IoT, machine learning, mapas, web e jogos."),
+        "Portfolio of Willian David Correa, a systems engineer from Valle del Cauca, Colombia, working toward AWS cloud engineering. Ten projects in maps, IoT, machine learning, web and games.",
+        "Portafolio de Willian David Correa, del Valle del Cauca, Colombia, camino a la ingeniería de nube con AWS. Diez proyectos de mapas, IoT, machine learning, web y juegos.", "Portfólio de Willian David Correa, do Valle del Cauca, Colômbia, a caminho da engenharia de nuvem com AWS. Dez projetos de mapas, IoT, machine learning, web e jogos."),
     "lede": (
         "I'm a systems engineer working toward AWS cloud engineering. I like projects where code meets the physical world: sensors, data and the cloud services behind them.",
         "Estudié ingeniería de sistemas y voy hacia la nube con AWS. Me gustan los proyectos donde el código toca el mundo físico: sensores, datos y los servicios de nube que los sostienen.", "Estudei engenharia de sistemas e sigo rumo à nuvem com AWS. Gosto de projetos em que o código toca o mundo físico: sensores, dados e os serviços de nuvem que os sustentam."),
@@ -36,7 +36,7 @@ HOME = {
         "A low-poly valley in Colombia: sugar cane, a village with a white church, wax palms, a chiva bus and a truck on the road, and a snow-capped volcano behind.",
         "Un valle de Colombia en figuras facetadas: caña, un pueblo con iglesia blanca, palmas de cera, una chiva y un camión en la carretera, y un nevado al fondo.", "Um vale da Colômbia em figuras facetadas: cana-de-açúcar, um povoado com igreja branca, palmeiras-de-cera, uma chiva e um caminhão na estrada, e um vulcão nevado ao fundo."),
     "cv": ("Download CV", "Descargar CV", "Baixar currículo"),
-    "projects_lead": ("Nine stops along the road. Each model shows what the project does.", "Nueve paradas en la carretera. Cada maqueta muestra lo que hace el proyecto.", "Nove paradas na estrada. Cada maquete mostra o que o projeto faz."),
+    "projects_lead": ("Ten stops along the road. Each model shows what the project does.", "Diez paradas en la carretera. Cada maqueta muestra lo que hace el proyecto.", "Dez paradas na estrada. Cada maquete mostra o que o projeto faz."),
     "more": ("Two more, on GitHub", "Otros dos, en GitHub", "Outros dois, no GitHub"),
     "about_p": [
         ("I'm from Valle del Cauca, Colombia, and I studied systems engineering at Universidad del Valle (2025). I like work where software meets something physical: a sensor, a drone, a field.",
@@ -58,9 +58,60 @@ HOME = {
     "foot": ("Willian David Correa, Valle del Cauca, Colombia. The valley and every model are drawn with code. Hosted on AWS Amplify.", "Willian David Correa, Valle del Cauca, Colombia. El valle y todas las maquetas están dibujados con código. Publicado con AWS Amplify.", "Willian David Correa, Valle del Cauca, Colômbia. O vale e todas as maquetes são desenhados com código. Publicado com AWS Amplify."),
 }
 
+# A screenshot of a page that speaks three languages: one picture for each.
+def each(name):
+    return tuple(f"{name}-{lang}.webp" for lang in ("en", "es", "pt"))
+
+
 # Blocks of a story: ("h", title) ("p", text) ("list", [..]) ("code", text, caption) ("img", file, alt, caption)
 #                    ("figures", [(number, label)..]) ("bars", [(name, percent)..], caption) ("steps", [(code, result)..], caption)
+# In "img" and "shots" the file can also be each("name").
 PROJECTS = [
+    {
+        "id": "creciente", "slug": ("creciente", "creciente", "creciente"), "bg": "#0F5E7D", "ink": "light", "year": "2026",
+        "name": ("Creciente", "Creciente", "Creciente"),
+        "line": ("If the water comes back to where it has already been, who loses the road to the hospital?", "Si el agua vuelve hasta donde ya llegó, ¿quién se queda sin camino al hospital?", "Se a água voltar até onde já chegou, quem fica sem caminho para o hospital?"),
+        "status": ("Live, in three languages", "En línea, en tres idiomas", "No ar, em três idiomas"),
+        "alt": ("Model: a river out of its banks covers the road. A car waits behind the barrier, a house is half under water and the hospital is on the other side.", "Maqueta: un río crecido tapa la carretera. Un carro espera detrás de la barrera, una casa está medio hundida y el hospital queda al otro lado.", "Maquete: um rio cheio cobre a estrada. Um carro espera atrás da barreira, uma casa está meio submersa e o hospital fica do outro lado."),
+        "stack": "PostGIS, pgRouting, Python, FastAPI, MapLibre, QGIS, Docker",
+        "links": [("https://filosofocaucano.github.io/creciente/", ("Open the map", "Abrir el mapa", "Abrir o mapa")), (f"{GH}/creciente", ("Code on GitHub", "Código en GitHub", "Código no GitHub")), (f"{GH}/creciente/blob/main/docs/mapa.pdf", ("Map to print (PDF)", "Mapa para imprimir (PDF)", "Mapa para imprimir (PDF)"))],
+        "story": [
+            ("h", ("The question", "La pregunta", "A pergunta")),
+            ("p", ("In 2011 the water covered 33,000 hectares of Valle del Cauca. If it came back today, which homes and schools would be under it, and who could no longer drive to an emergency room? Creciente answers on a map, for the whole department and for each municipality.",
+                   "En 2011 el agua cubrió 33.000 hectáreas del Valle del Cauca. Si volviera hoy, ¿qué casas y colegios quedarían debajo, y quién ya no podría llegar a urgencias en carro? Creciente lo responde en un mapa, para todo el departamento y para cada municipio.", "Em 2011 a água cobriu 33.000 hectares do Valle del Cauca. Se ela voltasse hoje, que casas e escolas ficariam embaixo, e quem já não conseguiria chegar de carro a um pronto-socorro? O Creciente responde num mapa, para todo o departamento e para cada município.")),
+            ("img", each("creciente-route"), ("Map near Cartago. A green line crosses the flooded land to Ansermanuevo and a dotted line goes the other way, to Cartago. Hexagons go from yellow to dark red.", "Mapa cerca de Cartago. Una línea verde cruza la tierra inundada hasta Ansermanuevo y una punteada va hacia el otro lado, a Cartago. Los hexágonos van del amarillo al rojo oscuro.", "Mapa perto de Cartago. Uma linha verde cruza a terra inundada até Ansermanuevo e uma pontilhada vai para o outro lado, a Cartago. Os hexágonos vão do amarelo ao vermelho-escuro."),
+                ("The green line is the usual trip to the hospital. With the 2011 water it is cut, and the dotted line is the one that is left. The darker the hexagon, the longer the delay.", "La línea verde es el camino de siempre al hospital. Con el agua de 2011 se corta, y el punteado es el que queda. Mientras más oscuro el hexágono, mayor la demora.", "A linha verde é o caminho de sempre até o hospital. Com a água de 2011 ela é cortada, e a pontilhada é a que resta. Quanto mais escuro o hexágono, maior a demora.")),
+            ("h", ("What it found", "Lo que encontró", "O que encontrou")),
+            ("figures", [("89,000", ("people with a harder trip to emergency care", "personas con un camino más difícil a urgencias", "pessoas com um caminho mais difícil até o pronto-socorro")), ("17,000", ("of them, with no way through by car", "de ellas, sin por dónde pasar en carro", "delas, sem ter por onde passar de carro")), ("30", ("schools on that land", "sedes de colegio en esa tierra", "escolas nessa terra"))]),
+            ("p", ("The first figure could be anywhere from 43,000 to 98,000. The flood map is drawn at 1:100,000 and the result hangs on a few key roads, so the page shows the range next to the number.",
+                   "La primera cifra puede estar entre 43.000 y 98.000. El mapa del agua está dibujado a escala 1:100.000 y el resultado depende de unas pocas vías clave, así que la página muestra el rango al lado del número.", "O primeiro número pode estar entre 43.000 e 98.000. O mapa da água está desenhado na escala 1:100.000 e o resultado depende de umas poucas vias-chave, então a página mostra a faixa ao lado do número.")),
+            ("h", ("Ask about any place", "Pregunta por cualquier lugar", "Pergunte por qualquer lugar")),
+            ("p", ("Tap the map and it tells you in which of six rainy seasons, from 1988 to 2022, the water reached that point. Then it compares the trip to the hospital on a normal day and with the 2011 water. Every view has its own address, so you can send it to someone.",
+                   "Toca el mapa y te dice en cuáles de seis temporadas de lluvia, de 1988 a 2022, llegó el agua a ese punto. Después compara el camino al hospital en un día normal y con el agua de 2011. Cada vista tiene su propia dirección, para que se la puedas mandar a alguien.", "Toque no mapa e ele diz em quais de seis temporadas de chuva, de 1988 a 2022, a água chegou àquele ponto. Depois compara o caminho até o hospital num dia normal e com a água de 2011. Cada vista tem o seu próprio endereço, para você poder mandar a alguém.")),
+            ("shots", [
+                (each("creciente-2011"), ("The flood of 2011 in blue, along the whole valley of the Cauca river.", "La inundación de 2011 en azul, a lo largo de todo el valle del río Cauca.", "A inundação de 2011 em azul, ao longo de todo o vale do rio Cauca.")),
+                (each("creciente-times"), ("The land by how many times it flooded: the darker the blue, the more often.", "La tierra según las veces que se inundó: mientras más oscuro el azul, más veces.", "A terra conforme as vezes que inundou: quanto mais escuro o azul, mais vezes.")),
+                (each("creciente-point"), ("A point near Tuluá: the water reached it in 1988 and 2011, and there would be no way through by car.", "Un punto cerca de Tuluá: el agua llegó en 1988 y 2011, y no habría camino en carro.", "Um ponto perto de Tuluá: a água chegou em 1988 e 2011, e não haveria caminho de carro.")),
+                (each("creciente-jamundi"), ("Jamundí, where 28,000 people would take longer or have no way through.", "Jamundí, donde 28.000 personas tardarían más o no tendrían por dónde pasar.", "Jamundí, onde 28.000 pessoas demorariam mais ou não teriam por onde passar.")),
+            ]),
+            ("h", ("How it's made", "Cómo está hecho", "Como é feito")),
+            ("p", ("Python downloads the open data: flood outlines from IDEAM, Colombia's weather agency, hospitals and schools from the government, population from WorldPop and every road in OpenStreetMap. PostGIS crosses them in eight SQL steps and closes the roads that would be under water. Then the nearest hospital is worked out again from 217,000 road junctions.",
+                   "Python descarga los datos abiertos: el contorno del agua del IDEAM, los hospitales y colegios del Estado, la población de WorldPop y todas las vías de OpenStreetMap. PostGIS los cruza en ocho pasos de SQL y cierra las vías que quedarían bajo el agua. Después se vuelve a calcular el hospital más cercano desde 217.000 cruces de vías.", "O Python baixa os dados abertos: o contorno da água do IDEAM, o instituto de meteorologia da Colômbia, os hospitais e escolas do governo, a população do WorldPop e todas as vias do OpenStreetMap. O PostGIS os cruza em oito passos de SQL e fecha as vias que ficariam embaixo d'água. Depois se calcula de novo o hospital mais próximo a partir de 217.000 cruzamentos.")),
+            ("list", [
+                ("The page has no server. A 1 MB file says which junction comes next on the way to the hospital, so the browser draws any route at once.", "La página no tiene servidor. Un archivo de 1 MB dice qué cruce sigue en el camino al hospital, así que el navegador dibuja cualquier ruta al instante.", "A página não tem servidor. Um arquivo de 1 MB diz qual cruzamento vem a seguir no caminho até o hospital, então o navegador desenha qualquer rota na hora."),
+                ("There is also an API with FastAPI and PostGIS. It starts with Docker, and QGIS opens it like any other map service.", "También hay una API con FastAPI y PostGIS. Se prende con Docker, y QGIS la abre como cualquier otro servicio de mapas.", "Há também uma API com FastAPI e PostGIS. Ela sobe com Docker, e o QGIS a abre como qualquer outro serviço de mapas."),
+                ("The A3 map and its QGIS project come out of a script, with the same data as the page.", "El mapa A3 y su proyecto de QGIS salen de un programa, con los mismos datos de la página.", "O mapa A3 e o seu projeto do QGIS saem de um programa, com os mesmos dados da página."),
+                ("Two different engines, SciPy and pgRouting, must give the same travel times. If they don't, the tests fail.", "Dos motores distintos, SciPy y pgRouting, tienen que dar los mismos tiempos de viaje. Si no, las pruebas fallan.", "Dois motores diferentes, SciPy e pgRouting, precisam dar os mesmos tempos de viagem. Se não derem, os testes falham."),
+            ]),
+            ("h", ("What it doesn't say", "Lo que no dice", "O que ele não diz")),
+            ("list", [
+                ("It is not a forecast, and it is no basis for deciding about a house. For that there are the official risk studies.", "No es un pronóstico ni sirve para decidir sobre una casa. Para eso están los estudios oficiales de riesgo.", "Não é uma previsão nem serve para decidir sobre uma casa. Para isso existem os estudos oficiais de risco."),
+                ("Levees have been built and reinforced since 2011, so the same river might stop earlier today.", "Desde 2011 se han hecho y reforzado diques, así que hoy el mismo río podría llegar menos lejos.", "Desde 2011 foram feitos e reforçados diques, então hoje o mesmo rio poderia chegar menos longe."),
+                ("It knows 69 emergency rooms, not all of them, and it doesn't count the ones in neighbouring departments.", "Conoce 69 sedes con urgencias, no todas, y no cuenta las de los departamentos vecinos.", "Conhece 69 prontos-socorros, não todos, e não conta os dos departamentos vizinhos."),
+                ("Travel times assume no traffic.", "Los tiempos de viaje suponen que no hay trancones.", "Os tempos de viagem supõem que não há trânsito."),
+            ]),
+        ],
+    },
     {
         "id": "soil-telemetry-node", "slug": ("soil-telemetry-node", "nodo-de-suelo", "no-de-solo"), "bg": "#2F6E43", "ink": "light", "year": "2026",
         "name": ("Soil telemetry node", "Nodo de telemetría de suelo", "Nó de telemetria de solo"),

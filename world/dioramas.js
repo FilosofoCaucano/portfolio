@@ -161,6 +161,25 @@ export const dioramas = {
     k.at(3.1, 0, 2.3, -.35, .85, zampona); k.at(-3.3, 0, 3, .3, 1, q => { q.box(0, 0, 0, 2.6, .18, 1.3, C.bone, C.bone2); for (let i = 0; i < 24; i++) q.box(-1.05 + (i % 8) * .3, .18, -.4 + Math.floor(i / 8) * .38, .22, .1, .26, i === 9 ? C.gold : C.bone); }); k.at(.4, 0, 3.2, .4, .55, q => bombo(q));
   } },
 
+  // Creciente: the river is over the road, and the hospital stayed on the other side.
+  'creciente': { bg: 0x0F5E7D, scene(k) {
+    tile(k, { top: C.near, side: C.mid }); const X = 1.5, a = x => -2.15 + Math.sin(x * .75) * .5 + Math.sin(x * 2.1) * .16, b = x => 1.35 + Math.sin(x * .6 + 1.2) * .55 + Math.sin(x * 1.9) * .18;
+    k.box(X, .01, 0, 1.5, .08, 9.96, C.road); for (let i = 0; i < 8; i++) k.box(X, .09, -4.4 + i * 1.26, .11, .02, .62, C.gold);
+    const N = 26, y = .3, w = (x, t) => a(x) + (b(x) - a(x)) * t, wave = (x, z) => y + Math.sin(x * 2.3 + z * 1.7) * .035;
+    for (let i = 0; i < N; i++) { const x = -5 + i * 10 / N, q = x + 10 / N; for (let j = 0; j < 6; j++) { const t = j / 6, u = (j + 1) / 6, c = j === 2 || j === 3 ? C.water2 : C.water, P = (h, m) => [h, wave(h, w(h, m)), w(h, m)]; k.quad(P(x, u), P(q, u), P(q, t), P(x, t), c); }
+      k.quad([x, 0, b(x) + .12], [q, 0, b(q) + .12], [q, wave(q, b(q)), b(q)], [x, wave(x, b(x)), b(x)], C.ice2); k.quad([q, 0, a(q) - .12], [x, 0, a(x) - .12], [x, wave(x, a(x)), a(x)], [q, wave(q, a(q)), a(q)], C.ice2); }
+    k.quad([5, 0, b(5)], [5, 0, a(5)], [5, wave(5, a(5)), a(5)], [5, wave(5, b(5)), b(5)], C.water2);
+    k.at(-2.7, -.62, -.35, .12, .95, q => house(q, { c: 0 })); k.at(-4.2, -.5, .5, 0, .85, tree); k.at(4.05, -.55, -.7, 0, .8, tree); k.at(-.45, .02, -1.2, .5, .5, q => { q.box(0, .5, 0, 1.5, .16, .16, C.wood); q.box(.3, .48, .24, 1.1, .14, .14, C.wood2); });
+    k.box(X - .1, 0, -3.72, 3.5, 1.75, 1.85, C.bone); k.box(X - .1, 1.75, -3.72, 3.7, .16, 2.05, C.bone3, C.bone2); k.box(X - .1, 0, -2.77, .72, 1, .06, C.blue2); k.box(X - .1, 1.08, -2.62, 1.3, .1, .42, C.red);
+    k.glow(q => { for (const i of [-1.25, 1.05]) q.box(X + i, .62, -2.78, .55, .55, .05, C.glow); for (const z of [-4.2, -3.3]) q.box(X + 1.66, .62, z, .05, .55, .5, C.glow); });
+    k.at(X - .1, 1.9, -3.72, PI / 4, 1, q => { q.box(0, 0, 0, .16, .5, .16, C.bone3); q.box(0, .45, 0, 1.9, 1.9, .3, C.bone); q.box(0, .75, .17, .46, 1.3, .08, C.red); q.box(0, 1.17, .17, 1.3, .46, .08, C.red); });
+    k.at(X, 0, 2.35, 0, 1, q => { for (const s of [-.75, .75]) { q.box(s, 0, 0, .1, .8, .1, C.ink); } for (let i = 0; i < 7; i++) q.box(-.9 + i * .3, .55, 0, .3, .3, .1, i % 2 ? C.bone : C.red); });
+    k.at(X, .09, 3.95, PI / 2, .82, q => car(q, C.gold)); k.at(-.45, 0, 3.35, .9, 1.15, q => person(q, { ruana: C.blue, hat: C.bone }));
+    k.glow(q => { for (let i = 1; i < 10; i++) { const t = i / 10; q.box(X, 1.35 + Math.sin(t * PI) * 2.7 + t * 1.2, 3.4 - t * 6.4, .24, .24, .24, i % 2 ? 0xFF8A5C : C.gold); } });
+    k.at(-2.6, 0, 3.4, .5, .92, q => house(q, { c: 3 })); k.at(-4.2, 0, 4.1, 0, .55, q => waxPalm(q, 8)); k.at(4.1, 0, 3.9, 0, .95, tree); k.at(-3.6, 0, -4, 0, .95, tree); k.at(-1.9, 0, -3.8, 0, .7, tree);
+    for (const [x, z] of [[-.8, 4.3], [3.2, 2.7], [4.4, -3.4], [-4.5, -2.9], [-1, -3.1]]) k.at(x, 0, z, 0, .8, q => bush(q, 1, C.leaf, x > 0 ? C.red : 0));
+  } },
+
   'portfolio': { bg: C.sky, scene(k) {
     tile(k, { top: C.near, side: C.mid });
     // A hat that is also a hill.
