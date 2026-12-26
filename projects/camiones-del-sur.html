@@ -61,7 +61,7 @@
     <article>
       <h2>The game</h2>
       <p>You accept a job, drive to the city where the cargo is, load it and take it where it&#x27;s going. Arriving early pays more. Arriving late, or with the truck in pieces, pays less. Fuel use goes up with speed, weight and driving off the road.</p>
-      <figure class="shot"><img src="../assets/img/camiones-del-sur.webp" width="880" height="495" loading="lazy" alt="A white truck, seen from behind, drives into Bogotá with a delivery. A column of light marks the square."></figure>
+      <figure class="shot"><a class="zoom" href="../assets/img/camiones-del-sur.webp" title="Enlarge"><img src="../assets/img/camiones-del-sur.webp" width="880" height="495" loading="lazy" alt="A white truck, seen from behind, drives into Bogotá with a delivery. A column of light marks the square."></a></figure>
       <h2>Rules apart from graphics</h2>
       <p>The rules of the game (money, fuel, wear, jobs, collisions) live in a layer that knows nothing about graphics. That&#x27;s why a test can simulate a whole trip in milliseconds without opening a window.</p>
       <p>Cities, cargo and upgrades are JSON files. Adding a city means writing its position and connecting it to the road network. It then shows up in the world, on the minimap and in the jobs, with no code to touch.</p>
@@ -73,6 +73,7 @@
   </main>
   <a class="nextstop light" style="--bg:#173A96" href="rackituq.html"><span class="wrap"><span><small>Next stop</small><strong>Rackituq</strong><span>A programming language where a whole program can be a single word.</span></span><img src="../assets/dioramas/rackituq.webp" srcset="../assets/dioramas/rackituq-480.webp 480w, ../assets/dioramas/rackituq.webp 960w" sizes="(max-width: 860px) 86vw, 300px" width="960" height="960" alt="" loading=lazy></span></a>
   <footer class="wrap foot"><p>Willian David Correa, Valle del Cauca, Colombia. The valley and every model are drawn with code. Hosted on AWS Amplify.</p></footer>
+  <dialog class="viewer" aria-label="Enlarged picture"><p aria-live="polite"></p><div><button type="button" data-go="-1" aria-label="Previous picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" data-go="0" class="btn">Close</button><button type="button" data-go="1" aria-label="Next picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div></dialog>
   <script src="../assets/script.js" defer></script>
 </body>
 </html>

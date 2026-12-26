@@ -22,6 +22,11 @@ UI = {
     "year": ("Year", "Año", "Ano"),
     "status": ("Status", "Estado", "Situação"),
     "links": ("Links", "Enlaces", "Links"),
+    "enlarge": ("Enlarge", "Agrandar", "Ampliar"),
+    "enlarged": ("Enlarged picture", "Imagen ampliada", "Imagem ampliada"),
+    "close": ("Close", "Cerrar", "Fechar"),
+    "before": ("Previous picture", "Imagen anterior", "Imagem anterior"),
+    "after": ("Next picture", "Imagen siguiente", "Próxima imagem"),
 }
 
 HOME = {

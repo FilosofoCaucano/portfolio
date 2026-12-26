@@ -62,6 +62,18 @@
     layout(); addEventListener('scroll', go, { passive: true }); new ResizeObserver(layout).observe(route);
   }
 
+  // Pictures of a project: a click enlarges them, and the arrows go from one to the next.
+  var viewer = document.querySelector('.viewer'), zooms = [].slice.call(document.querySelectorAll('.zoom')), now = 0;
+  if (viewer && viewer.showModal) {
+    var big = new Image(), says = viewer.querySelector('p'); viewer.prepend(big);
+    var show = function (i) { now = (i + zooms.length) % zooms.length; var im = zooms[now].querySelector('img'); big.width = im.naturalWidth || im.width; big.height = im.naturalHeight || im.height; big.src = zooms[now].href; says.textContent = im.alt; };
+    viewer.classList.toggle('one', zooms.length < 2);
+    zooms.forEach(function (z, i) { z.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); show(i); viewer.showModal(); viewer.querySelector('.btn').focus(); }); });
+    viewer.addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (e.target === viewer || e.target === big || (b && b.dataset.go === '0')) viewer.close(); else if (b) show(now + Number(b.dataset.go)); });
+    viewer.addEventListener('keydown', function (e) { if (zooms.length > 1 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); show(now + (e.key === 'ArrowRight' ? 1 : -1)); } });
+    viewer.addEventListener('close', function () { zooms[now].focus(); });
+  }
+
   // Live 3D, only when it's worth it: after the page has loaded, and not with reduced motion or data saver on.
   var hero = document.getElementById('valley'), turn = document.querySelector('.turn'), net = navigator.connection || {};
   if ((hero || turn) && !net.saveData && !(hero && calm.matches) && 'noModule' in HTMLScriptElement.prototype) addEventListener('load', function () {

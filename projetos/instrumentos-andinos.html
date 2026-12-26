@@ -67,13 +67,14 @@
       <p>O melhor modelo olha duas coisas ao mesmo tempo: uma imagem do som (o espectrograma) e uma descrição curta do timbre (os MFCC). O par mais difícil foi o bombo e o cajón, dois tambores graves.</p>
       <h2>No seu próprio aparelho</h2>
       <p>A primeira versão do aplicativo mandava cada gravação para um servidor. A rede é pequena, com 108.044 pesos, então a escrevi em JavaScript puro. Agora a página calcula o espectrograma e roda a rede no seu aparelho, e o áudio não sai dele.</p>
-      <figure class="shot"><img src="../assets/img/andean-instruments.webp" width="880" height="495" loading="lazy" alt="Doze instrumentos sobre pedestais, diante das montanhas. O pedestal do charango sobe até 100: é ele que está tocando."><figcaption>A aplicação web, chamada Kupkwa. Você escolhe uma gravação ou usa o microfone, e cada pedestal sobe conforme a sua probabilidade.</figcaption></figure>
+      <figure class="shot"><a class="zoom" href="../assets/img/andean-instruments.webp" title="Ampliar"><img src="../assets/img/andean-instruments.webp" width="880" height="495" loading="lazy" alt="Doze instrumentos sobre pedestais, diante das montanhas. O pedestal do charango sobe até 100: é ele que está tocando."></a><figcaption>A aplicação web, chamada Kupkwa. Você escolhe uma gravação ou usa o microfone, e cada pedestal sobe conforme a sua probabilidade.</figcaption></figure>
       <h2>O que é preciso levar em conta</h2>
       <ul><li>Os dados incluem cópias modificadas de algumas gravações e foram divididos ao acaso, então pode haver versões de uma mesma gravação no treino e no teste.</li><li>Com gravações novas é mais difícil. De 29 que não estavam nos dados, acertou o instrumento em 12 e a família em outras 11.</li><li>Cada áudio recebe uma só resposta: ele não separa instrumentos que tocam juntos.</li></ul>
     </article>
   </main>
   <a class="nextstop light" style="--bg:#6B1F1F" href="colombia-se-puebla.html"><span class="wrap"><span><small>Próxima parada</small><strong>Colombia se puebla</strong><span>Um mapa em que os 1.122 municípios da Colômbia se acendem no ano em que cada um foi fundado.</span></span><img src="../assets/dioramas/colombia-se-puebla.webp" srcset="../assets/dioramas/colombia-se-puebla-480.webp 480w, ../assets/dioramas/colombia-se-puebla.webp 960w" sizes="(max-width: 860px) 86vw, 300px" width="960" height="960" alt="" loading=lazy></span></a>
   <footer class="wrap foot"><p>Willian David Correa, Valle del Cauca, Colômbia. O vale e todas as maquetes são desenhados com código. Publicado com AWS Amplify.</p></footer>
+  <dialog class="viewer" aria-label="Imagem ampliada"><p aria-live="polite"></p><div><button type="button" data-go="-1" aria-label="Imagem anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" data-go="0" class="btn">Fechar</button><button type="button" data-go="1" aria-label="Próxima imagem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div></dialog>
   <script src="../assets/script.js" defer></script>
 </body>
 </html>

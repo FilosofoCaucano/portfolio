@@ -61,7 +61,7 @@
     <article>
       <h2>O que faz</h2>
       <p>Reúne num só lugar o que uma oficina maneja todo dia: clientes e seus veículos, agendamentos, inspeções, diagnósticos e faturas. Fiz com o Ricardo na universidade.</p>
-      <figure class="shot"><img src="../assets/img/tallertech.webp" width="880" height="550" loading="lazy" alt="Lista de clientes com busca e botões para ver, editar e excluir."><figcaption>Lista de clientes. Os dados são fictícios.</figcaption></figure>
+      <figure class="shot"><a class="zoom" href="../assets/img/tallertech.webp" title="Ampliar"><img src="../assets/img/tallertech.webp" width="880" height="550" loading="lazy" alt="Lista de clientes com busca e botões para ver, editar e excluir."></a><figcaption>Lista de clientes. Os dados são fictícios.</figcaption></figure>
       <h2>Como é construído</h2>
       <p>Uma aplicação em React conversa com um serviço em FastAPI, e os dados ficam no PostgreSQL. As rotas de clientes, inspeções e faturas exigem login, e as senhas não são guardadas em texto puro.</p>
       <p>As três partes sobem juntas com um só comando do Docker Compose. A cada mudança, o GitHub Actions as levanta e percorre todo o fluxo contra o banco de dados real: cliente, veículo, agendamento, diagnóstico e fatura.</p>
@@ -69,6 +69,7 @@
   </main>
   <a class="nextstop dark" style="--bg:#8FBDF2" href="cenit.html"><span class="wrap"><span><small>Próxima parada</small><strong>Cenit</strong><span>Encontra os dois dias do ano em que o sol passa exatamente por cima do seu município.</span></span><img src="../assets/dioramas/cenit.webp" srcset="../assets/dioramas/cenit-480.webp 480w, ../assets/dioramas/cenit.webp 960w" sizes="(max-width: 860px) 86vw, 300px" width="960" height="960" alt="" loading=lazy></span></a>
   <footer class="wrap foot"><p>Willian David Correa, Valle del Cauca, Colômbia. O vale e todas as maquetes são desenhados com código. Publicado com AWS Amplify.</p></footer>
+  <dialog class="viewer" aria-label="Imagem ampliada"><p aria-live="polite"></p><div><button type="button" data-go="-1" aria-label="Imagem anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" data-go="0" class="btn">Fechar</button><button type="button" data-go="1" aria-label="Próxima imagem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div></dialog>
   <script src="../assets/script.js" defer></script>
 </body>
 </html>
