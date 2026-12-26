@@ -169,6 +169,7 @@ def home(lang):
 def block(b, lang):
     kind, p = b[0], lambda pair: e(pair[lang])
     pic = lambda f: f if isinstance(f, str) else f[lang]
+    zoom = lambda src, img: f'<a class="zoom" href="{src}" title="{e(UI["enlarge"][lang])}">{img}</a>'
     if kind == "h":
         return f"<h2>{p(b[1])}</h2>"
     if kind == "p":
@@ -179,11 +180,12 @@ def block(b, lang):
         return f'<figure class="code"><pre tabindex="0" role="region" aria-label="{p(b[2])}"><code>{e(b[1])}</code></pre><figcaption>{p(b[2])}</figcaption></figure>'
     if kind == "img":
         cap = f"<figcaption>{p(b[3])}</figcaption>" if b[3] else ""
-        return f'<figure class="shot"><img src="../assets/img/{pic(b[1])}" width="880" height="{SIZES[pic(b[1])]}" loading="lazy" alt="{p(b[2])}">{cap}</figure>'
+        src = f"../assets/img/{pic(b[1])}"
+        return '<figure class="shot">' + zoom(src, f'<img src="{src}" width="880" height="{SIZES[pic(b[1])]}" loading="lazy" alt="{p(b[2])}">') + f"{cap}</figure>"
     if kind == "video":
         return f'<figure class="shot"><video controls preload="none" playsinline width="960" height="540" poster="../assets/shots/{b[2]}" src="{b[1]}" aria-label="{p(b[3])}"></video><figcaption>{p(b[4])}</figcaption></figure>'
     if kind == "shots":
-        return '<div class="shots">' + "".join(f'<img src="../assets/shots/{pic(f)}" width="640" height="360" loading="lazy" alt="{p(a)}">' for f, a in b[1]) + "</div>"
+        return '<div class="shots">' + "".join(zoom(f"../assets/shots/{pic(f)}", f'<img src="../assets/shots/{pic(f)}" width="640" height="360" loading="lazy" alt="{p(a)}">') for f, a in b[1]) + "</div>"
     if kind == "figures":
         num = lambda n: n if lang == 0 else n.replace(",", ".")
         return '<dl class="figures">' + "".join(f"<div><dt>{p(t)}</dt><dd>{num(n)}</dd></div>" for n, t in b[1]) + "</dl>"
@@ -200,6 +202,11 @@ def story(lang, i):
     p, t = lambda pair: e(pair[lang]), lambda k: e(UI[k][lang])
     arrow = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{"M15 4 7 12l8 8" if d < 0 else "m9 4 8 8-8 8"}"/></svg>'
     title = f"{x['name'][lang]} · Willian David Correa"
+    blocks = "\n".join("      " + block(b, lang) for b in x["story"])
+    # Opened by script.js. Without it, the link of each picture opens the picture.
+    side = lambda k, d: f'<button type="button" data-go="{d}" aria-label="{t(k)}">{arrow(d)}</button>'
+    viewer = f"""  <dialog class="viewer" aria-label="{t('enlarged')}"><p aria-live="polite"></p><div>{side('before', -1)}<button type="button" data-go="0" class="btn">{t('close')}</button>{side('after', 1)}</div></dialog>
+""" if 'class="zoom"' in blocks else ""
     return head(lang, title, x["line"][lang], x, f"assets/covers/{x['id']}.jpg", x["alt"][lang]) + f"""<body class="case">
   <a class="skip" href="#story">{t('skip')}</a>
   <div class="band {x['ink']}" style="--bg:{x['bg']}">
@@ -220,12 +227,12 @@ def story(lang, i):
   <main id="story" class="wrap story">
     <dl class="facts"><dt>{t('status')}</dt><dd>{p(x['status'])}</dd><dt>{t('year')}</dt><dd>{x['year']}</dd><dt>{t('made_with')}</dt><dd>{e(x['stack'])}</dd></dl>
     <article>
-{chr(10).join('      ' + block(b, lang) for b in x['story'])}
+{blocks}
     </article>
   </main>
   <a class="nextstop {n['ink']}" style="--bg:{n['bg']}" href="{n['slug'][lang]}.html"><span class="wrap"><span><small>{t('next')}</small><strong>{p(n['name'])}</strong><span>{p(n['line'])}</span></span>{model(n['id'], '', '../', 300)}</span></a>
   <footer class="wrap foot"><p>{p(HOME['foot'])}</p></footer>
-  <script src="../assets/script.js" defer></script>
+{viewer}  <script src="../assets/script.js" defer></script>
 </body>
 </html>
 """

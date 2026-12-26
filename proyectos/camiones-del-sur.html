@@ -61,7 +61,7 @@
     <article>
       <h2>El juego</h2>
       <p>Aceptas un encargo, conduces hasta la ciudad donde está la mercancía, la cargas y la llevas a su destino. Llegar pronto paga más. Llegar tarde, o con el camión destrozado, paga menos. El consumo sube con la velocidad, con el peso y si te sales de la vía.</p>
-      <figure class="shot"><img src="../assets/img/camiones-del-sur.webp" width="880" height="495" loading="lazy" alt="Un camión blanco, visto desde atrás, entra a Bogotá con una entrega. Una columna de luz marca la plaza."></figure>
+      <figure class="shot"><a class="zoom" href="../assets/img/camiones-del-sur.webp" title="Agrandar"><img src="../assets/img/camiones-del-sur.webp" width="880" height="495" loading="lazy" alt="Un camión blanco, visto desde atrás, entra a Bogotá con una entrega. Una columna de luz marca la plaza."></a></figure>
       <h2>Las reglas aparte de los gráficos</h2>
       <p>Las reglas del juego (dinero, gasolina, desgaste, encargos, choques) viven en una capa que no sabe nada de gráficos. Por eso una prueba puede simular un viaje entero en milisegundos, sin abrir una ventana.</p>
       <p>Las ciudades, la carga y las mejoras son archivos JSON. Agregar una ciudad es escribir su posición y conectarla a la red de carreteras. Con eso aparece en el mundo, en el minimapa y en los encargos, sin tocar código.</p>
@@ -73,6 +73,7 @@
   </main>
   <a class="nextstop light" style="--bg:#173A96" href="rackituq.html"><span class="wrap"><span><small>Siguiente parada</small><strong>Rackituq</strong><span>Un lenguaje de programación donde un programa entero puede ser una sola palabra.</span></span><img src="../assets/dioramas/rackituq.webp" srcset="../assets/dioramas/rackituq-480.webp 480w, ../assets/dioramas/rackituq.webp 960w" sizes="(max-width: 860px) 86vw, 300px" width="960" height="960" alt="" loading=lazy></span></a>
   <footer class="wrap foot"><p>Willian David Correa, Valle del Cauca, Colombia. El valle y todas las maquetas están dibujados con código. Publicado con AWS Amplify.</p></footer>
+  <dialog class="viewer" aria-label="Imagen ampliada"><p aria-live="polite"></p><div><button type="button" data-go="-1" aria-label="Imagen anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" data-go="0" class="btn">Cerrar</button><button type="button" data-go="1" aria-label="Imagen siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div></dialog>
   <script src="../assets/script.js" defer></script>
 </body>
 </html>

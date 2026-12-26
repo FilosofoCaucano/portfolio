@@ -61,7 +61,7 @@
     <article>
       <h2>O que faz</h2>
       <p>Lista as frutas de uma loja e deixa acrescentar, editar e excluir cada uma, com a sua quantidade e o seu desconto.</p>
-      <figure class="shot"><img src="../assets/img/fruta-tienda.webp" width="880" height="550" loading="lazy" alt="Página da loja com um formulário e uma lista de frutas, algumas com desconto."><figcaption>Os dados são fictícios.</figcaption></figure>
+      <figure class="shot"><a class="zoom" href="../assets/img/fruta-tienda.webp" title="Ampliar"><img src="../assets/img/fruta-tienda.webp" width="880" height="550" loading="lazy" alt="Página da loja com um formulário e uma lista de frutas, algumas com desconto."></a><figcaption>Os dados são fictícios.</figcaption></figure>
       <h2>Como é construído</h2>
       <p>Duas partes separadas: um serviço REST em Spring Boot que guarda tudo no MySQL, e uma página em Angular que o usa. A senha do banco de dados não vai no código: é lida do ambiente.</p>
       <p>Os testes usam um banco de dados em memória, então rodam em qualquer computador sem instalar o MySQL.</p>
@@ -69,6 +69,7 @@
   </main>
   <a class="nextstop light" style="--bg:#0F5E7D" href="creciente.html"><span class="wrap"><span><small>Próxima parada</small><strong>Creciente</strong><span>Se a água voltar até onde já chegou, quem fica sem caminho para o hospital?</span></span><img src="../assets/dioramas/creciente.webp" srcset="../assets/dioramas/creciente-480.webp 480w, ../assets/dioramas/creciente.webp 960w" sizes="(max-width: 860px) 86vw, 300px" width="960" height="960" alt="" loading=lazy></span></a>
   <footer class="wrap foot"><p>Willian David Correa, Valle del Cauca, Colômbia. O vale e todas as maquetes são desenhados com código. Publicado com AWS Amplify.</p></footer>
+  <dialog class="viewer" aria-label="Imagem ampliada"><p aria-live="polite"></p><div><button type="button" data-go="-1" aria-label="Imagem anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" data-go="0" class="btn">Fechar</button><button type="button" data-go="1" aria-label="Próxima imagem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div></dialog>
   <script src="../assets/script.js" defer></script>
 </body>
 </html>

@@ -61,7 +61,7 @@
     <article>
       <h2>O jogo</h2>
       <p>Você aceita um frete, dirige até a cidade onde está a mercadoria, carrega e a leva ao destino. Chegar cedo paga mais. Chegar tarde, ou com o caminhão destruído, paga menos. O consumo sobe com a velocidade, com o peso e quando você sai da estrada.</p>
-      <figure class="shot"><img src="../assets/img/camiones-del-sur.webp" width="880" height="495" loading="lazy" alt="Um caminhão branco, visto de trás, entra em Bogotá com uma entrega. Uma coluna de luz marca a praça."></figure>
+      <figure class="shot"><a class="zoom" href="../assets/img/camiones-del-sur.webp" title="Ampliar"><img src="../assets/img/camiones-del-sur.webp" width="880" height="495" loading="lazy" alt="Um caminhão branco, visto de trás, entra em Bogotá com uma entrega. Uma coluna de luz marca a praça."></a></figure>
       <h2>As regras separadas dos gráficos</h2>
       <p>As regras do jogo (dinheiro, combustível, desgaste, fretes, colisões) vivem numa camada que não sabe nada de gráficos. Por isso um teste pode simular uma viagem inteira em milissegundos, sem abrir uma janela.</p>
       <p>As cidades, a carga e as melhorias são arquivos JSON. Acrescentar uma cidade é escrever a sua posição e ligá-la à rede de estradas. Com isso ela aparece no mundo, no minimapa e nos fretes, sem mexer no código.</p>
@@ -73,6 +73,7 @@
   </main>
   <a class="nextstop light" style="--bg:#173A96" href="rackituq.html"><span class="wrap"><span><small>Próxima parada</small><strong>Rackituq</strong><span>Uma linguagem de programação em que um programa inteiro pode ser uma só palavra.</span></span><img src="../assets/dioramas/rackituq.webp" srcset="../assets/dioramas/rackituq-480.webp 480w, ../assets/dioramas/rackituq.webp 960w" sizes="(max-width: 860px) 86vw, 300px" width="960" height="960" alt="" loading=lazy></span></a>
   <footer class="wrap foot"><p>Willian David Correa, Valle del Cauca, Colômbia. O vale e todas as maquetes são desenhados com código. Publicado com AWS Amplify.</p></footer>
+  <dialog class="viewer" aria-label="Imagem ampliada"><p aria-live="polite"></p><div><button type="button" data-go="-1" aria-label="Imagem anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" data-go="0" class="btn">Fechar</button><button type="button" data-go="1" aria-label="Próxima imagem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div></dialog>
   <script src="../assets/script.js" defer></script>
 </body>
 </html>
