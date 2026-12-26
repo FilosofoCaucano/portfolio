@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Carga Brava · Willian David Correa</title>
-  <meta name="description" content="Um jogo de caminhões pelo Valle del Cauca, da montanha cafeeira ao porto do Pacífico.">
+  <meta name="description" content="Um jogo de caminhões pelo oeste da Colômbia, do porto do Pacífico às montanhas do café.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#1747D6">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Willian David Correa">
   <meta property="og:title" content="Carga Brava · Willian David Correa">
-  <meta property="og:description" content="Um jogo de caminhões pelo Valle del Cauca, da montanha cafeeira ao porto do Pacífico.">
+  <meta property="og:description" content="Um jogo de caminhões pelo oeste da Colômbia, do porto do Pacífico às montanhas do café.">
   <meta property="og:url" content="https://main.dvp96gnnlun1.amplifyapp.com/projetos/carga-brava.html">
   <meta property="og:image" content="https://main.dvp96gnnlun1.amplifyapp.com/assets/covers/carga-brava.jpg">
   <meta property="og:image:alt" content="Maquete: um caminhão vermelho carregado de sacas sobe uma estrada de curvas entre cafezais, palmeiras-de-cera e uma casinha.">
@@ -47,7 +47,7 @@
       <div>
         <p class="back"><a href="../pt.html#projects">Todos os projetos</a></p>
         <h1>Carga Brava</h1>
-        <p class="lede">Um jogo de caminhões pelo Valle del Cauca, da montanha cafeeira ao porto do Pacífico.</p>
+        <p class="lede">Um jogo de caminhões pelo oeste da Colômbia, do porto do Pacífico às montanhas do café.</p>
         <p class="actions"><a class="btn sun" href="https://filosofocaucano.github.io/carga-brava/">Jogar no navegador</a><a class="btn sky" href="https://github.com/FilosofoCaucano/carga-brava/releases">Baixar para Android</a><a class="btn sky" href="https://github.com/FilosofoCaucano/carga-brava">Código no GitHub</a></p>
       </div>
       <div class="turn" data-model="carga-brava">
@@ -57,15 +57,16 @@
     </div>
   </div>
   <main id="story" class="wrap story">
-    <dl class="facts"><dt>Situação</dt><dd>Versão 0.3, jogável, em três idiomas</dd><dt>Ano</dt><dd>2026</dd><dt>Feito com</dt><dd>Godot 4.7, GDScript, GitHub Actions</dd></dl>
+    <dl class="facts"><dt>Situação</dt><dd>Versão 0.4, jogável, em três idiomas</dd><dt>Ano</dt><dd>2026</dd><dt>Feito com</dt><dd>Godot 4.7, GDScript, GitHub Actions</dd></dl>
     <article>
       <h2>O jogo</h2>
       <p>Você pega uma viagem em Tuluá, Bugalagrande ou Sevilla, escolhe por onde subir e tenta chegar com tudo o que carregou. La Suave é longa. La Pared tem 19% de inclinação. Quiebrapatas é de terra, chega a 30% e só o caminhão pequeno a sobe carregado.</p>
       <p>Você também pode atravessar o rio Cauca e chegar ao mar: vinhedos, floresta de neblina, o lago Calima e a longa descida até o porto de Buenaventura.</p>
+      <p>O mapa é dividido em regiões por dificuldade. A verde, onde você começa, tem o Valle del Cauca e o Quindío e vai até o túnel de La Línea. A amarela tem Pereira, Santa Rosa, Chinchiná e Manizales: subidas mais longas e fretes mais bem pagos. Ela se abre com quatro entregas e um pedágio. Só uma região fica na memória, então um mapa maior não deixa o jogo lento.</p>
       <p>Cada povoado tem a sua praça e a sua igreja, sacadas com flores e lampiões que se acendem ao anoitecer. Você começa com o caminhão pequeno e compra os outros dois com o que ganha. Qualquer um pode ser pintado como uma chiva, o ônibus rural enfeitado da Colômbia.</p>
       <figure class="shot"><video controls preload="none" playsinline width="960" height="540" poster="../assets/shots/cb-trailer.webp" src="https://filosofocaucano.github.io/carga-brava/trailer.mp4" aria-label="Trailer de Carga Brava"></video><figcaption>O trailer: 43 segundos, com música do jogo.</figcaption></figure>
       <figure class="shot"><a class="zoom" href="../assets/img/carga-brava.webp" title="Ampliar"><img src="../assets/img/carga-brava.webp" width="880" height="495" loading="lazy" alt="Um caminhão carregado sobe uma estrada íngreme entre cafezais, com os controles do jogo na tela."></a></figure>
-      <dl class="figures"><div><dt>estradas</dt><dd>36</dd></div><div><dt>povoados</dt><dd>6</dd></div><div><dt>caminhões</dt><dd>3</dd></div><div><dt>verificações automáticas</dt><dd>6.000+</dd></div></dl>
+      <dl class="figures"><div><dt>estradas</dt><dd>69</dd></div><div><dt>povoados</dt><dd>14</dd></div><div><dt>caminhões</dt><dd>3</dd></div><div><dt>verificações automáticas</dt><dd>11.000+</dd></div></dl>
       <h2>Como é feito</h2>
       <p>A montanha, os povoados e os caminhões são construídos por código: não há um único arquivo de modelo 3D. O som também é sintetizado, assim como as três músicas do rádio: uma cumbia, um bambuco e um currulao escritos nota por nota em Python.</p>
       <p>A física de direção é própria e roda 90 vezes por segundo: marchas, aderência que muda com o piso e a chuva, freios e motor que superaquecem, capotamentos e uma carreta que dá L na ré.</p>
