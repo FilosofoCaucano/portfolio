@@ -245,7 +245,7 @@ PROJECTS = [
         ],
     },
     {
-        "id": "TallerTech", "slug": ("tallertech", "tallertech", "tallertech"), "bg": "#A9431F", "ink": "light", "year": "2024",
+        "id": "TallerTech", "slug": ("tallertech", "tallertech", "tallertech"), "bg": "#A9431F", "ink": "light", "year": "2025",
         "name": ("TallerTech", "TallerTech", "TallerTech"),
         "line": ("Runs the day-to-day of an auto repair shop, from the appointment to the invoice.", "Lleva el día a día de un taller de automóviles, desde la cita hasta la factura.", "Cuida do dia a dia de uma oficina mecânica, do agendamento à fatura."),
         "status": ("University project, with Ricardo", "Proyecto universitario, con Ricardo", "Projeto universitário, com Ricardo"),

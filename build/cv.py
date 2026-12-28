@@ -36,7 +36,7 @@ CV = {
         "projects": ("Projects", [
             ("Andean instrument recognition", "2025", f"Undergraduate thesis, {a('https://hdl.handle.net/10893/38602', 'published')}. Identifies 12 instruments from audio with convolutional networks and MFCC: 97% accuracy on 1,380 test clips. Django and React. {a('https://filosofocaucano.github.io/music-machine-learning-frontend/', 'Try it')}"),
             ("Colombia se puebla", "2026", f"Interactive map of when each of the 1,122 municipalities of Colombia was founded, with the source of every date. Wikidata (SPARQL), GeoJSON and Canvas; the data downloads as CSV. {a('https://colombiasepuebla.com/', 'Open')}"),
-            ("TallerTech", "2024", f"Management system for auto repair shops, built as a team: FastAPI, React and PostgreSQL with Docker Compose. {a(GH + 'TallerTech', 'Code')}"),
+            ("TallerTech", "2025", f"Management system for auto repair shops, built as a team: FastAPI, React and PostgreSQL with Docker Compose. {a(GH + 'TallerTech', 'Code')}"),
             ("Soil telemetry node", "2026", f"ESP32 sending sensor readings over MQTT, with an AWS IoT Core and DynamoDB template. In development, simulated. {a(GH + 'soil-telemetry-node', 'Code')}"),
             ("Carga Brava", "2026", f"Truck simulator in Godot 4 for Android and the browser: open map, its own physics, three languages, automatic tests. {a('https://filosofocaucano.github.io/carga-brava/', 'Play')}"),
             ("Rackituq", "2025", f"A programming language of my own: grammar, interpreter and evaluator in Racket. {a(GH + 'rackituq', 'Code')}"),
@@ -70,7 +70,7 @@ CV = {
         "projects": ("Proyectos", [
             ("Reconocimiento de instrumentos andinos", "2025", f"Trabajo de grado, {a('https://hdl.handle.net/10893/38602', 'publicado')}. Identifica 12 instrumentos en un audio con redes convolucionales y MFCC: 97 % de acierto en 1.380 audios de prueba. Django y React. {a('https://filosofocaucano.github.io/music-machine-learning-frontend/', 'Probar')}"),
             ("Colombia se puebla", "2026", f"Mapa interactivo de cuándo se fundó cada uno de los 1.122 municipios de Colombia, con la fuente de cada fecha. Wikidata (SPARQL), GeoJSON y Canvas; los datos se descargan en CSV. {a('https://colombiasepuebla.com/', 'Abrir')}"),
-            ("TallerTech", "2024", f"Gestión de talleres automotrices, hecho en equipo: FastAPI, React y PostgreSQL con Docker Compose. {a(GH + 'TallerTech', 'Código')}"),
+            ("TallerTech", "2025", f"Gestión de talleres automotrices, hecho en equipo: FastAPI, React y PostgreSQL con Docker Compose. {a(GH + 'TallerTech', 'Código')}"),
             ("Nodo de telemetría de suelo", "2026", f"ESP32 que manda lecturas de sensores por MQTT, con plantilla para AWS IoT Core y DynamoDB. En desarrollo, simulado. {a(GH + 'soil-telemetry-node', 'Código')}"),
             ("Carga Brava", "2026", f"Simulador de camiones en Godot 4 para Android y navegador: mapa abierto, física propia, tres idiomas y pruebas automáticas. {a('https://filosofocaucano.github.io/carga-brava/', 'Jugar')}"),
             ("Rackituq", "2025", f"Lenguaje de programación propio: gramática, intérprete y evaluador en Racket. {a(GH + 'rackituq', 'Código')}"),
@@ -104,7 +104,7 @@ CV = {
         "projects": ("Projetos", [
             ("Reconhecimento de instrumentos andinos", "2025", f"Trabalho de conclusão de curso, {a('https://hdl.handle.net/10893/38602', 'publicado')}. Identifica 12 instrumentos em um áudio com redes convolucionais e MFCC: 97% de acerto em 1.380 áudios de teste. Django e React. {a('https://filosofocaucano.github.io/music-machine-learning-frontend/', 'Testar')}"),
             ("Colombia se puebla", "2026", f"Mapa interativo de quando foi fundado cada um dos 1.122 municípios da Colômbia, com a fonte de cada data. Wikidata (SPARQL), GeoJSON e Canvas; os dados podem ser baixados em CSV. {a('https://colombiasepuebla.com/', 'Abrir')}"),
-            ("TallerTech", "2024", f"Gestão de oficinas mecânicas, feito em equipe: FastAPI, React e PostgreSQL com Docker Compose. {a(GH + 'TallerTech', 'Código')}"),
+            ("TallerTech", "2025", f"Gestão de oficinas mecânicas, feito em equipe: FastAPI, React e PostgreSQL com Docker Compose. {a(GH + 'TallerTech', 'Código')}"),
             ("Nó de telemetria de solo", "2026", f"ESP32 que manda leituras de sensores por MQTT, com modelo para AWS IoT Core e DynamoDB. Em desenvolvimento, simulado. {a(GH + 'soil-telemetry-node', 'Código')}"),
             ("Carga Brava", "2026", f"Simulador de caminhões em Godot 4 para Android e navegador: mapa aberto, física própria, três idiomas e testes automáticos. {a('https://filosofocaucano.github.io/carga-brava/', 'Jogar')}"),
             ("Rackituq", "2025", f"Linguagem de programação própria: gramática, interpretador e avaliador em Racket. {a(GH + 'rackituq', 'Código')}"),
